@@ -48,6 +48,17 @@ export class UserDetailComponent implements OnInit, OnDestroy {
   protected readonly isLoadingOrders = this.adminUserService.isLoadingOrders;
 
   protected readonly isSuspended = computed(() => this.user()?.status === 'SUSPENDED');
+  protected readonly formattedRoles = computed(() =>
+    (this.user()?.roles ?? [])
+      .map((r) =>
+        r
+          .replace(/^ROLE_/i, '')
+          .split('_')
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+          .join(' ')
+      )
+      .join(', ')
+  );
   protected readonly userInitials = computed(() => {
     const name = this.user()?.name ?? '';
     return name

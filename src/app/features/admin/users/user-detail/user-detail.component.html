@@ -58,7 +58,7 @@
               <dt>Phone</dt>
               <dd>{{ user()!.phone || '—' }}</dd>
               <dt>Role</dt>
-              <dd>{{ user()!.roles.join(', ') | titlecase }}</dd>
+              <dd>{{ formattedRoles() }}</dd>
               <dt>Joined</dt>
               <dd>{{ user()!.createdAt | date: 'dd MMM yyyy' }}</dd>
               @if (user()!.updatedAt) {
