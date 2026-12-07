@@ -102,10 +102,14 @@
   <div class="panel">
     <app-data-table
       [columns]="list.columns"
-      [rows]="list.categories()"
-      [totalCount]="list.categories().length"
+      [rows]="list.pagedCategories()"
+      [totalCount]="list.totalCount()"
+      [currentPage]="list.currentPage()"
+      [pageSize]="list.pageSize()"
       [isLoading]="list.isLoading()"
-      [pageSize]="list.categories().length || 20"
+      [pageSizeOptions]="[5, 10, 20]"
+      (pageChange)="list.goToPage($event)"
+      (pageSizeChange)="list.changePageSize($event)"
     >
       <ng-template appTableCell="status" let-row>
         <span

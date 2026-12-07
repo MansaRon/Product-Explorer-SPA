@@ -1,7 +1,9 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, switchMap, timer } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, EMPTY, switchMap, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { AdminUserService } from './admin-user.service';
 import { AdminUserApi } from '../../models/admin-user';
 import { TableColumnDef } from '../../../shared/components/data-table/data-table.component';
@@ -10,6 +12,8 @@ import { TableColumnDef } from '../../../shared/components/data-table/data-table
 export class AdminUserListService {
   private readonly adminUserService = inject(AdminUserService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
   readonly users = this.adminUserService.users;
   readonly totalCount = this.adminUserService.totalCount;
@@ -46,19 +50,42 @@ export class AdminUserListService {
         switchMap((value) => {
           this.adminUserService.loadUsers({ search: value ?? '', page: 0 });
           return [];
-        })
+        }),
+        catchError(() => EMPTY)
       )
       .subscribe();
   }
 
   load(): void {
+    const { page, size } = this.urlPageParams(20);
     this.statusFilter.set('ALL');
     this.searchControl.setValue('', { emitEvent: false });
-    this.adminUserService.loadUsers({ page: 0, size: 20, status: undefined, search: undefined });
+    this.adminUserService.loadUsers({ page, size, status: undefined, search: undefined });
   }
 
   goToPage(page: number): void {
     this.adminUserService.loadUsers({ page });
+    this.syncUrl({ page, size: this.pageSize() });
+  }
+
+  changePageSize(size: number): void {
+    this.adminUserService.loadUsers({ size, page: 0 });
+    this.syncUrl({ page: 0, size });
+  }
+
+  private urlPageParams(defaultSize: number): { page: number; size: number } {
+    const q = this.router.parseUrl(this.router.url).queryParams;
+    return { page: +(q['page'] ?? 0), size: +(q['size'] ?? defaultSize) };
+  }
+
+  private syncUrl(params: { page: number; size: number }): void {
+    const tree = this.router.parseUrl(this.router.url);
+    tree.queryParams = {
+      ...tree.queryParams,
+      page: String(params.page),
+      size: String(params.size),
+    };
+    this.location.replaceState(tree.toString());
   }
 
   onStatusChange(event: Event): void {

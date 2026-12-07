@@ -59,7 +59,7 @@ export class DashboardComponent implements OnInit {
   protected readonly recentOrders = this.adminStatsService.recentOrders;
   protected readonly isLoadingOrders = this.adminStatsService.isLoadingOrders;
 
-  private readonly products = this.productService.filterProducts;
+  private readonly products = this.productService.products;
 
   protected readonly productStats = computed(() => {
     const all = this.products();

@@ -10,6 +10,8 @@ export interface PaymentDetails {
 export interface AdminOrderApi extends OrderApi {
   customerInfo: CustomerInfo;
   updatedAt?: string;
+  deleted?: boolean;
+  deletedAt?: string;
   paymentDetails?: PaymentDetails;
   statusHistory?: OrderStatusHistoryEntry[];
   refunds: RefundRecord[];

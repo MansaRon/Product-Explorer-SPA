@@ -51,9 +51,12 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
   protected readonly isLoadingDetail = this.adminOrderService.isLoadingDetail;
   protected readonly isMutating = this.adminOrderService.isMutating;
 
+  protected readonly isDeleted = computed(() => this.order()?.deleted === true);
+
   protected readonly canRebook = computed(() => {
-    const s = this.order()?.orderStatus;
-    return s === 'CANCELLED' || s === 'REFUNDED';
+    const o = this.order();
+    if (!o) return false;
+    return o.deleted === true || o.orderStatus === 'CANCELLED' || o.orderStatus === 'REFUNDED';
   });
 
   protected readonly statusHistory = computed(() =>

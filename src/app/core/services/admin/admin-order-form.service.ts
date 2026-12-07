@@ -50,7 +50,13 @@ export class AdminOrderFormService {
         this.statusForm.reset();
         this.flash(this.statusFeedback, 'Status updated successfully.', true);
       },
-      error: () => this.flash(this.statusFeedback, 'Failed to update status.', false),
+      error: (err) => {
+        const msg =
+          err?.status === 409
+            ? (err?.error?.message ?? 'This order has been removed and cannot be modified.')
+            : 'Failed to update status.';
+        this.flash(this.statusFeedback, msg, false);
+      },
     });
   }
 
@@ -66,7 +72,13 @@ export class AdminOrderFormService {
         this.pricingForm.reset();
         this.flash(this.pricingFeedback, 'Pricing updated successfully.', true);
       },
-      error: () => this.flash(this.pricingFeedback, 'Failed to update pricing.', false),
+      error: (err) => {
+        const msg =
+          err?.status === 409
+            ? (err?.error?.message ?? 'This order has been removed and cannot be modified.')
+            : 'Failed to update pricing.';
+        this.flash(this.pricingFeedback, msg, false);
+      },
     });
   }
 

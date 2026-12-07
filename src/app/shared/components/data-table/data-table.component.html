@@ -52,6 +52,20 @@
 
   @if (!isLoading() && totalCount() > 0) {
     <div class="pagination">
+      @if (pageSizeOptions().length > 0) {
+        <label class="pagination__size-label">
+          Rows per page:
+          <select
+            class="pagination__size-select"
+            (change)="onPageSizeChange($event)"
+            aria-label="Rows per page"
+          >
+            @for (opt of pageSizeOptions(); track opt) {
+              <option [value]="opt" [selected]="opt === pageSize()">{{ opt }}</option>
+            }
+          </select>
+        </label>
+      }
       <span class="pagination__info">
         {{ pageStart() }}–{{ pageEnd() }} of {{ totalCount() }}
       </span>

@@ -2,6 +2,8 @@ import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core'
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, switchMap, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { AdminProductService } from './admin-product.service';
 import { AdminCategoryService } from './admin-category.service';
 import { Product } from '../../models/product';
@@ -12,6 +14,8 @@ export class AdminProductListService {
   private readonly adminProductService = inject(AdminProductService);
   private readonly adminCategoryService = inject(AdminCategoryService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
   readonly products = this.adminProductService.products;
   readonly totalCount = this.adminProductService.totalCount;
@@ -53,18 +57,35 @@ export class AdminProductListService {
   }
 
   load(): void {
+    const { page, size } = this.urlPageParams(20);
     this.categoryFilter.set('');
     this.searchControl.setValue('', { emitEvent: false });
-    this.adminProductService.loadProducts({
-      page: 0,
-      size: 20,
-      search: undefined,
-      category: undefined,
-    });
+    this.adminProductService.loadProducts({ page, size, search: undefined, category: undefined });
   }
 
   goToPage(page: number): void {
     this.adminProductService.loadProducts({ page });
+    this.syncUrl({ page, size: this.pageSize() });
+  }
+
+  changePageSize(size: number): void {
+    this.adminProductService.loadProducts({ size, page: 0 });
+    this.syncUrl({ page: 0, size });
+  }
+
+  private urlPageParams(defaultSize: number): { page: number; size: number } {
+    const q = this.router.parseUrl(this.router.url).queryParams;
+    return { page: +(q['page'] ?? 0), size: +(q['size'] ?? defaultSize) };
+  }
+
+  private syncUrl(params: { page: number; size: number }): void {
+    const tree = this.router.parseUrl(this.router.url);
+    tree.queryParams = {
+      ...tree.queryParams,
+      page: String(params.page),
+      size: String(params.size),
+    };
+    this.location.replaceState(tree.toString());
   }
 
   onCategoryChange(event: Event): void {

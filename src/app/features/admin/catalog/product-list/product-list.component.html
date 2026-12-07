@@ -44,7 +44,9 @@
       [currentPage]="list.currentPage()"
       [pageSize]="list.pageSize()"
       [isLoading]="list.isLoading()"
+      [pageSizeOptions]="[5, 10, 20]"
       (pageChange)="list.goToPage($event)"
+      (pageSizeChange)="list.changePageSize($event)"
     >
       <ng-template appTableCell="thumbnail" let-row>
         @if (asProduct(row).imageUrls?.[0]) {

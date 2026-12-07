@@ -41,12 +41,14 @@
   <div class="panel">
     <app-data-table
       [columns]="list.columns"
-      [rows]="list.orders()"
+      [rows]="list.pagedOrders()"
       [totalCount]="list.totalCount()"
       [currentPage]="list.currentPage()"
       [pageSize]="list.pageSize()"
       [isLoading]="list.isLoading()"
+      [pageSizeOptions]="[5, 10, 20]"
       (pageChange)="list.goToPage($event)"
+      (pageSizeChange)="list.changePageSize($event)"
     >
       <ng-template appTableCell="orderStatus" let-row>
         <span class="status-badge status-badge--{{ asOrder(row).orderStatus | lowercase }}">

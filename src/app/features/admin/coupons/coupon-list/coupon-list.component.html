@@ -142,10 +142,14 @@
   <div class="panel">
     <app-data-table
       [columns]="list.columns"
-      [rows]="list.coupons()"
-      [totalCount]="list.coupons().length"
+      [rows]="list.pagedCoupons()"
+      [totalCount]="list.totalCount()"
+      [currentPage]="list.currentPage()"
+      [pageSize]="list.pageSize()"
       [isLoading]="list.isLoading()"
-      [pageSize]="list.coupons().length || 20"
+      [pageSizeOptions]="[5, 10, 20]"
+      (pageChange)="list.goToPage($event)"
+      (pageSizeChange)="list.changePageSize($event)"
     >
       <ng-template appTableCell="amount" let-row>
         {{ list.asCoupon(row).amount | currency: 'ZAR' : 'symbol-narrow' : '1.2-2' }}

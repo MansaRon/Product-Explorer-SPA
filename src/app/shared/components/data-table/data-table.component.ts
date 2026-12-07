@@ -35,7 +35,10 @@ export class DataTableComponent {
   readonly skeletonRowCount = input<number>(8);
   readonly emptyMessage = input<string>('No results found.');
 
+  readonly pageSizeOptions = input<number[]>([]);
+
   readonly pageChange = output<number>();
+  readonly pageSizeChange = output<number>();
 
   private readonly cellTemplates = contentChildren(TableCellDirective);
 
@@ -69,5 +72,10 @@ export class DataTableComponent {
     if (this.currentPage() < this.totalPages() - 1) {
       this.pageChange.emit(this.currentPage() + 1);
     }
+  }
+
+  protected onPageSizeChange(event: Event): void {
+    const size = Number((event.target as HTMLSelectElement).value);
+    this.pageSizeChange.emit(size);
   }
 }

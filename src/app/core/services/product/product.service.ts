@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
 import { Product } from '../../models/product';
 import { FilterParams, SortField, SortOrder } from '../../models/filter-params';
 import { initialFilterParams } from '../../const/filter-params';
 import { ApiResponse, PagedData } from '../../models/api-response';
-import { catchError, delay, map, Observable, of, retry, shareReplay } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Injectable({
@@ -18,45 +18,21 @@ export class ProductService {
   private readonly loadingSignal = signal(false);
   private readonly errorSignal = signal<string | null>(null);
   private readonly filterParamsSignal = signal<FilterParams>(initialFilterParams);
+  private readonly currentPageSignal = signal(0);
+  private readonly pageSizeSignal = signal(20);
+  private readonly totalCountSignal = signal(0);
 
   readonly loading = this.loadingSignal.asReadonly();
   readonly error = this.errorSignal.asReadonly();
   readonly filterParams = this.filterParamsSignal.asReadonly();
+  readonly currentPage = this.currentPageSignal.asReadonly();
+  readonly pageSize = this.pageSizeSignal.asReadonly();
+  readonly totalCount = this.totalCountSignal.asReadonly();
+  readonly totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.totalCountSignal() / this.pageSizeSignal()))
+  );
 
-  readonly filterProducts = computed(() => {
-    const products = this.productsSignal();
-    const params = this.filterParamsSignal();
-
-    let filtered = [...products];
-
-    if (params.searchTerm) {
-      const searchProduct = params.searchTerm.toLowerCase();
-      filtered = filtered.filter(
-        (p) =>
-          p.title.toLowerCase().includes(searchProduct) ||
-          p.description.toLowerCase().includes(searchProduct)
-      );
-    }
-
-    if (params.category) {
-      filtered = filtered.filter((category) => category.category === params.category);
-    }
-
-    filtered = filtered.filter((pf) => pf.price >= params.minPrice && pf.price <= params.maxPrice);
-
-    filtered.sort((a, b) => {
-      const aVal = a[params.sortBy];
-      const bVal = b[params.sortBy];
-
-      let comparison = 0;
-      if (aVal < bVal) comparison = -1;
-      if (aVal > bVal) comparison = 1;
-
-      return params.sortOrder == 'asc' ? comparison : -comparison;
-    });
-
-    return filtered;
-  });
+  readonly products = this.productsSignal.asReadonly();
 
   readonly categories = computed(() => {
     const products = this.productsSignal();
@@ -65,34 +41,41 @@ export class ProductService {
   });
 
   constructor() {
-    this.loadProducts();
+    effect(() => {
+      const params = this.filterParamsSignal();
+      const page = this.currentPageSignal();
+      const size = this.pageSizeSignal();
+      this.fetchProducts(params, page, size);
+    });
   }
 
-  private loadProducts(): void {
+  private fetchProducts(params: FilterParams, page: number, size: number): void {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
 
+    // Build query params — only send non-default values
+    const query: Record<string, string | number> = { page, size };
+    if (params.searchTerm) query['search'] = params.searchTerm;
+    if (params.category) query['category'] = params.category;
+    if (params.minPrice > 0) query['minPrice'] = params.minPrice;
+    if (params.maxPrice < Number.MAX_SAFE_INTEGER) query['maxPrice'] = params.maxPrice;
+    if (params.sortBy) query['sortBy'] = params.sortBy;
+    if (params.sortOrder) query['sortOrder'] = params.sortOrder;
+
     this.httpClient
-      .get<ApiResponse<PagedData<Product> | Product[]>>('/products', {
-        params: { page: 0, size: 500 },
-      })
+      .get<ApiResponse<PagedData<Product> | Product[]>>('/products', { params: query })
       .pipe(
-        delay(800),
         map((response) => this.extractProducts(response)),
         takeUntilDestroyed(this.destryRef),
-        retry(3),
-        shareReplay({
-          bufferSize: 1,
-          refCount: true,
-        }),
         catchError((error) => {
           this.errorSignal.set('Failed to load products. Please try again.');
           console.error('Error loading products:', error);
-          return of([]);
+          return of({ products: [] as Product[], totalCount: 0 });
         })
       )
-      .subscribe((products) => {
-        this.productsSignal.set(products);
+      .subscribe((result) => {
+        this.productsSignal.set(result.products);
+        this.totalCountSignal.set(result.totalCount);
         this.loadingSignal.set(false);
       });
   }
@@ -108,57 +91,63 @@ export class ProductService {
   }
 
   updateSearchTerm(searchTerm: string): void {
-    this.filterParamsSignal.update((params) => ({
-      ...params,
-      searchTerm,
-    }));
+    this.currentPageSignal.set(0);
+    this.filterParamsSignal.update((params) => ({ ...params, searchTerm }));
   }
 
   updateCategory(category: string): void {
-    this.filterParamsSignal.update((params) => ({
-      ...params,
-      category,
-    }));
+    this.currentPageSignal.set(0);
+    this.filterParamsSignal.update((params) => ({ ...params, category }));
   }
 
   updatePriceRange(minPrice: number, maxPrice: number): void {
-    this.filterParamsSignal.update((params) => ({
-      ...params,
-      minPrice,
-      maxPrice,
-    }));
+    this.currentPageSignal.set(0);
+    this.filterParamsSignal.update((params) => ({ ...params, minPrice, maxPrice }));
   }
 
   updateSort(sortBy: SortField, sortOrder: SortOrder): void {
-    this.filterParamsSignal.update((params) => ({
-      ...params,
-      sortBy,
-      sortOrder,
-    }));
+    this.currentPageSignal.set(0);
+    this.filterParamsSignal.update((params) => ({ ...params, sortBy, sortOrder }));
+  }
+
+  goToPage(page: number): void {
+    this.currentPageSignal.set(page);
+  }
+
+  changePageSize(size: number): void {
+    this.pageSizeSignal.set(size);
+    this.currentPageSignal.set(0);
   }
 
   resetFilters(): void {
+    this.currentPageSignal.set(0);
     this.filterParamsSignal.set(initialFilterParams);
   }
 
   retryLoad(): void {
-    this.loadProducts();
+    const p = this.filterParamsSignal();
+    this.fetchProducts(p, this.currentPageSignal(), this.pageSizeSignal());
   }
 
-  private extractProducts(
-    response: ApiResponse<PagedData<Product> | Product[]> | Product[]
-  ): Product[] {
+  private extractProducts(response: ApiResponse<PagedData<Product> | Product[]> | Product[]): {
+    products: Product[];
+    totalCount: number;
+  } {
     if (Array.isArray(response)) {
-      return response.map((p) => this.normalise(p));
+      const products = response.map((p) => this.normalise(p));
+      return { products, totalCount: products.length };
     }
 
     const data = response.data;
 
     if (Array.isArray(data)) {
-      return data.map((p) => this.normalise(p));
+      const products = data.map((p) => this.normalise(p));
+      return { products, totalCount: products.length };
     }
 
-    return (data.products ?? []).map((p) => this.normalise(p));
+    const products = (data.products ?? []).map((p) => this.normalise(p));
+    const totalCount = (data as PagedData<Product>).totalElements ?? products.length;
+    return { products, totalCount };
   }
 
   private normalise(product: Product): Product {
