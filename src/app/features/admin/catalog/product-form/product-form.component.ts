@@ -11,6 +11,7 @@ import {
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AdminProductFormService } from '../../../../core/services/admin/admin-product-form.service';
+import { LoaderComponent } from '../../../../shared/components/loader/loader.component';
 
 @Component({
   selector: 'app-admin-product-form',
@@ -18,7 +19,7 @@ import { AdminProductFormService } from '../../../../core/services/admin/admin-p
   styleUrls: ['./product-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AdminProductFormService],
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, LoaderComponent],
   encapsulation: ViewEncapsulation.Emulated,
 })
 export class ProductFormComponent implements OnInit, OnDestroy {

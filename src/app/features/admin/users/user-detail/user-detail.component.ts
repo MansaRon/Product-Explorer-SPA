@@ -7,7 +7,7 @@ import {
   OnInit,
   ViewEncapsulation,
 } from '@angular/core';
-import { CurrencyPipe, DatePipe, LowerCasePipe, TitleCasePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, LowerCasePipe } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AdminUserService } from '../../../../core/services/admin/admin-user.service';
@@ -27,7 +27,6 @@ import { ArrowLeftIconComponent } from '../../../../shared/components/icons/arro
     CurrencyPipe,
     DatePipe,
     LowerCasePipe,
-    TitleCasePipe,
     ReactiveFormsModule,
     RouterLink,
     DataTableComponent,

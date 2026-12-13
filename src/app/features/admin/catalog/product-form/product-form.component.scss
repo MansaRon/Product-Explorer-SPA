@@ -291,6 +291,37 @@
   }
 }
 
+// ── Upload overlay ────────────────────────────────────────────────────────────
+
+.form-wrapper {
+  position: relative;
+}
+
+.form-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+
+  &__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+}
+
+.product-form--busy {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
+
 .btn-secondary {
   padding: var(--spacing-sm) var(--spacing-xl);
   background-color: transparent;
