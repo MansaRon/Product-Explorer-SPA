@@ -15,11 +15,16 @@ export class CartService {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly cartItemsSignal = signal<CartItem[]>([]);
+  private readonly isLoadedSignal = signal(false);
+  private readonly subTotalSignal = signal(0);
+  private readonly taxSignal = signal(0);
+  private readonly totalSignal = signal(0);
 
   readonly itemCount = computed(() =>
-    this.cartItemsSignal().reduce((total, item) => total + item.quantity, 0)
+    this.cartItemsSignal().reduce((sum, item) => sum + item.quantity, 0)
   );
   readonly items = this.cartItemsSignal.asReadonly();
+  readonly isLoaded = this.isLoadedSignal.asReadonly();
   readonly uniqueProductCount = computed(() => this.cartItemsSignal().length);
   readonly isEmpty = computed(() => this.cartItemsSignal().length === 0);
   readonly productIds = computed(() =>
@@ -27,15 +32,9 @@ export class CartService {
       .map((item) => item.productDTO?.id)
       .filter((id): id is string => !!id)
   );
-
-  readonly subTotal = computed(() =>
-    this.cartItemsSignal().reduce((total, item) => total + item.productPrice, 0)
-  );
-  readonly tax = computed(() =>
-    this.cartItemsSignal().reduce((total, item) => total + item.tax, 0)
-  );
-  readonly total = computed(() => this.subTotal() + this.tax());
-
+  readonly subTotal = this.subTotalSignal.asReadonly();
+  readonly tax = this.taxSignal.asReadonly();
+  readonly total = this.totalSignal.asReadonly();
   readonly getCartSummary = computed(() => ({
     totalItems: this.itemCount(),
     uniqueProducts: this.uniqueProductCount(),
@@ -49,7 +48,7 @@ export class CartService {
       if (user?.id) {
         this.loadCart(user.id);
       } else {
-        this.cartItemsSignal.set([]);
+        this.localClear();
       }
     });
   }
@@ -135,9 +134,11 @@ export class CartService {
     this.updateQuantity(productId, this.getQuantity(productId) - 1);
   }
 
-  /** Immediately clears the cart signal without an API call. Use after order confirmation. */
   localClear(): void {
     this.cartItemsSignal.set([]);
+    this.subTotalSignal.set(0);
+    this.taxSignal.set(0);
+    this.totalSignal.set(0);
   }
 
   clearCart(): void {
@@ -151,8 +152,6 @@ export class CartService {
         takeUntilDestroyed(this.destroyRef),
         catchError((err) => {
           console.error('Failed to clear cart:', err);
-          // Backend may have already cleared the cart (e.g. during order confirmation).
-          // Clear the local signal regardless so the UI stays in sync.
           this.cartItemsSignal.set([]);
           return EMPTY;
         })
@@ -168,7 +167,6 @@ export class CartService {
         takeUntilDestroyed(this.destroyRef),
         catchError((err) => {
           console.error('Failed to load cart:', err);
-          // Cart doesn't exist yet or is in an error state — show empty cart.
           this.cartItemsSignal.set([]);
           return EMPTY;
         })
@@ -177,6 +175,11 @@ export class CartService {
   }
 
   private syncFromResponse(response: CartResponse): void {
-    this.cartItemsSignal.set(response?.data?.cartItems ?? []);
+    const data = response?.data;
+    this.cartItemsSignal.set(data?.cartItems ?? []);
+    this.subTotalSignal.set(data?.subtotal ?? 0);
+    this.taxSignal.set(data?.tax ?? 0);
+    this.totalSignal.set(data?.total ?? 0);
+    this.isLoadedSignal.set(true);
   }
 }

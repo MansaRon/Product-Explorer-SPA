@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavItem } from '../../../core/models/navigation';
 import { AuthService } from '../../../core/services/auth/auth.service';
@@ -10,6 +18,7 @@ import { CloseIconComponent } from '../icons/close-icon/close-icon.component';
 import { MoonIconComponent } from '../icons/moon-icon/moon-icon.component';
 import { SunIconComponent } from '../icons/sun-icon/sun-icon.component';
 import { UserCircleIconComponent } from '../icons/user-circle-icon/user-circle-icon.component';
+import { BrandLogoComponent } from '../icons/brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-header',
@@ -18,6 +27,7 @@ import { UserCircleIconComponent } from '../icons/user-circle-icon/user-circle-i
   imports: [
     RouterLink,
     RouterLinkActive,
+    BrandLogoComponent,
     CartIconComponent,
     MenuIconComponent,
     CloseIconComponent,
@@ -26,6 +36,7 @@ import { UserCircleIconComponent } from '../icons/user-circle-icon/user-circle-i
     UserCircleIconComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.Emulated,
 })
 export class HeaderComponent {
   private readonly authService = inject(AuthService);

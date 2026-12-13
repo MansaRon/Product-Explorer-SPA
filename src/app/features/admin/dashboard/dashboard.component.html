@@ -1,0 +1,238 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-description">Platform overview and analytics</p>
+  </div>
+
+  <!-- Loading skeleton -->
+  @if (isLoading()) {
+    <div class="skeleton-grid">
+      @for (_ of [1, 2, 3, 4, 5]; track $index) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  }
+
+  <!-- Backend-driven metric cards -->
+  @if (stats(); as s) {
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon metric-icon--primary">
+          <app-table-icon [width]="22" [height]="22" color="currentColor" />
+        </div>
+        <div class="metric-body">
+          <span class="metric-label">Total Orders</span>
+          <span class="metric-value">{{ s.totalOrders }}</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon metric-icon--success">
+          <app-currency-icon [width]="22" [height]="22" color="currentColor" />
+        </div>
+        <div class="metric-body">
+          <span class="metric-label">Total Revenue</span>
+          <span class="metric-value">{{
+            s.totalRevenue | currency: 'R ' : 'symbol' : '1.0-0'
+          }}</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon metric-icon--secondary">
+          <app-banknote-icon [width]="22" [height]="22" color="currentColor" />
+        </div>
+        <div class="metric-body">
+          <span class="metric-label">Avg Order Value</span>
+          <span class="metric-value">{{
+            s.averageOrderValue | currency: 'R ' : 'symbol' : '1.0-0'
+          }}</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon metric-icon--info">
+          <app-user-circle-icon [width]="22" [height]="22" color="currentColor" />
+        </div>
+        <div class="metric-body">
+          <span class="metric-label">Customers</span>
+          <span class="metric-value">{{ s.totalCustomers }}</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon metric-icon--warning">
+          <app-alert-triangle-icon [width]="22" [height]="22" color="currentColor" />
+        </div>
+        <div class="metric-body">
+          <span class="metric-label">Pending Orders</span>
+          <span class="metric-value">{{ s.pendingOrders }}</span>
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- Inventory cards (product-derived) -->
+  <section class="inventory-grid">
+    <div class="metric-card">
+      <div class="metric-icon metric-icon--primary">
+        <app-table-icon [width]="22" [height]="22" color="currentColor" />
+      </div>
+      <div class="metric-body">
+        <span class="metric-label">Total Products</span>
+        <span class="metric-value">{{ productStats().total }}</span>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon metric-icon--warning">
+        <app-alert-triangle-icon [width]="22" [height]="22" color="currentColor" />
+      </div>
+      <div class="metric-body">
+        <span class="metric-label">Low Stock</span>
+        <span class="metric-value">{{ productStats().lowStock }}</span>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon metric-icon--danger">
+        <app-x-circle-icon [width]="22" [height]="22" color="currentColor" />
+      </div>
+      <div class="metric-body">
+        <span class="metric-label">Out of Stock</span>
+        <span class="metric-value">{{ productStats().outOfStock }}</span>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon metric-icon--warning">
+        <app-star-icon [width]="22" [height]="22" color="currentColor" />
+      </div>
+      <div class="metric-body">
+        <span class="metric-label">Avg Rating</span>
+        <span class="metric-value">{{ productStats().avgRating | number: '1.1-1' }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytics: chart + order status breakdown -->
+  <section class="analytics-row">
+    <div class="panel panel--chart">
+      <h2 class="panel-title">Sales by Day</h2>
+      @if (salesByDay().length > 0) {
+        <app-sales-chart [data]="salesByDay()" />
+      } @else {
+        <div class="panel-empty">No sales data available</div>
+      }
+    </div>
+
+    <div class="panel panel--status">
+      <h2 class="panel-title">Order Status</h2>
+      @if (statusBreakdown().length > 0) {
+        <ul class="status-list">
+          @for (row of statusBreakdown(); track row.label) {
+            <li class="status-row">
+              <div class="status-header">
+                <span class="status-label">{{ row.label }}</span>
+                <span class="status-count">{{ row.count }}</span>
+              </div>
+              <div class="status-track">
+                <div
+                  class="status-fill status-fill--{{ row.mod }}"
+                  [style.width.%]="row.pct * 100"
+                ></div>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else if (!isLoading()) {
+        <div class="panel-empty">No order data yet</div>
+      }
+    </div>
+  </section>
+
+  <!-- Tables row: top products + recent orders -->
+  <section class="tables-row">
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Top Selling Products</h2>
+        <a [routerLink]="adminRoutes.catalog" class="panel-link">View all</a>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Units Sold</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (topProducts().length > 0) {
+              @for (product of topProducts(); track product.productId) {
+                <tr>
+                  <td class="td--name">{{ product.title }}</td>
+                  <td>{{ product.quantitySold }}</td>
+                  <td class="td--price">
+                    {{ product.revenue | currency: 'R ' : 'symbol' : '1.0-0' }}
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="3" class="td--empty">No data yet</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Recent Orders</h2>
+        <a [routerLink]="adminRoutes.orders" class="panel-link">View all</a>
+      </div>
+      @if (isLoadingOrders()) {
+        <div class="panel-empty">Loading…</div>
+      } @else {
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (recentOrders().length > 0) {
+                @for (order of recentOrders(); track order.id) {
+                  <tr>
+                    <td class="td--mono">{{ order.orderNumber }}</td>
+                    <td>{{ order.customerInfo.name }}</td>
+                    <td>
+                      <span class="status-badge status-badge--{{ order.orderStatus | lowercase }}">
+                        {{ order.orderStatus }}
+                      </span>
+                    </td>
+                    <td class="td--price">
+                      {{ order.totalAmount | currency: 'R ' : 'symbol' : '1.0-0' }}
+                    </td>
+                    <td>{{ order.createdAt | date: 'dd MMM' }}</td>
+                  </tr>
+                }
+              } @else {
+                <tr>
+                  <td colspan="5" class="td--empty">No recent orders</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </section>
+</div>

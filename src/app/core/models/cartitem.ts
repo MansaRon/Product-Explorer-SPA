@@ -11,6 +11,9 @@ export interface CartItem {
 export interface CartResponse {
   data: {
     cartItems: CartItem[];
+    subtotal: number;
+    tax: number;
+    total: number;
     totalPrice: number;
   };
   message: string;
