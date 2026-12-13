@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  signal,
+  linkedSignal,
   ViewEncapsulation,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -46,38 +46,28 @@ export class CatalogComponent {
   protected readonly totalCount = this.productService.totalCount;
   protected readonly totalPages = this.productService.totalPages;
 
-  protected readonly searchTerm = signal('');
-  protected readonly selectedCategory = signal('');
-  protected readonly selectedSort = signal<SortField>('title');
-  protected readonly selectedOrder = signal<SortOrder>('asc');
+  protected readonly searchTerm = linkedSignal(() => this.filterParams().searchTerm);
+  protected readonly selectedCategory = linkedSignal(() => this.filterParams().category);
+  protected readonly selectedSort = linkedSignal<SortField>(() => this.filterParams().sortBy);
+  protected readonly selectedOrder = linkedSignal<SortOrder>(() => this.filterParams().sortOrder);
 
   protected onSearchChange(value: string): void {
-    this.searchTerm.set(value);
     this.productService.updateSearchTerm(value);
   }
 
   protected onCategoryChange(value: string): void {
-    this.selectedCategory.set(value);
     this.productService.updateCategory(value);
   }
 
   protected onSortChange(value: string): void {
-    const sortField = value as SortField;
-    this.selectedSort.set(sortField);
-    this.productService.updateSort(sortField, this.selectedOrder());
+    this.productService.updateSort(value as SortField, this.selectedOrder());
   }
 
   protected onOrderChange(value: string): void {
-    const order = value as SortOrder;
-    this.selectedOrder.set(order);
-    this.productService.updateSort(this.selectedSort(), order);
+    this.productService.updateSort(this.selectedSort(), value as SortOrder);
   }
 
   protected resetFilters(): void {
-    this.searchTerm.set('');
-    this.selectedCategory.set('');
-    this.selectedSort.set('title');
-    this.selectedOrder.set('asc');
     this.productService.resetFilters();
   }
 

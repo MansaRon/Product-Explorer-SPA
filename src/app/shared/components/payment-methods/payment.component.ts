@@ -4,6 +4,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   output,
   ViewEncapsulation,
 } from '@angular/core';
@@ -27,19 +28,11 @@ export class PaymentMethodComponent {
   methodSelected = output<PaymentMethod>();
   formValidity = output<boolean>();
 
-  protected selectedMethod: PaymentMethod | undefined;
+  protected readonly selectedMethod = linkedSignal(() => this.initialData());
   protected readonly paymentMethods = inject(LookupService).paymentMethods;
 
   constructor() {
-    effect(() => {
-      const data = this.initialData();
-      if (data) {
-        this.selectedMethod = data;
-        this.formValidity.emit(true);
-      } else {
-        this.formValidity.emit(false);
-      }
-    });
+    effect(() => this.formValidity.emit(!!this.selectedMethod()));
 
     effect(() => {
       const trigger = this.submitTrigger();
@@ -50,22 +43,20 @@ export class PaymentMethodComponent {
   }
 
   protected selectMethod(method: PaymentMethod): void {
-    this.selectedMethod = method;
-    this.formValidity.emit(true);
+    this.selectedMethod.set(method);
     this.methodSelected.emit(method);
   }
 
   protected isSelected(methodId: string): boolean {
-    return this.selectedMethod?.id === methodId;
+    return this.selectedMethod()?.id === methodId;
   }
 
   protected getSelectedMethod(): PaymentMethod | undefined {
-    return this.selectedMethod;
+    return this.selectedMethod();
   }
 
   private onSubmit(): void {
-    if (this.selectedMethod) {
-      this.methodSelected.emit(this.selectedMethod);
-    }
+    const method = this.selectedMethod();
+    if (method) this.methodSelected.emit(method);
   }
 }

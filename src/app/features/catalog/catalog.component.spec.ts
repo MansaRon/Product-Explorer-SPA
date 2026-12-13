@@ -4,45 +4,55 @@ import { signal } from '@angular/core';
 import { CatalogComponent } from '../catalog/catalog.component';
 import { ProductService } from '../../core/services/product/product.service';
 import { FavouriteService } from '../../core/services/favourite/favourite.service';
+import { FilterParams, SortField, SortOrder } from '../../core/models/filter-params';
 import { Product } from '../../core/models/product';
 import { fromPartial } from '@total-typescript/shoehorn';
+
+const defaultFilterParams: FilterParams = {
+  searchTerm: '',
+  category: '',
+  minPrice: 0,
+  maxPrice: Number.MAX_SAFE_INTEGER,
+  sortBy: 'title',
+  sortOrder: 'asc',
+};
 
 describe(CatalogComponent.name, () => {
   let spectator: Spectator<CatalogComponent>;
   let productService: SpyObject<ProductService>;
   let favouriteService: SpyObject<FavouriteService>;
 
+  // Shared writable signal so mock service methods can drive linkedSignal updates.
+  const filterParamsSignal = signal<FilterParams>({ ...defaultFilterParams });
+
   const mockProducts: Product[] = fromPartial([
-    {
-      id: '1',
-      title: 'Wireless Headphones',
-    },
-    {
-      id: '2',
-      title: 'Laptop Stand',
-    },
+    { id: '1', title: 'Wireless Headphones' },
+    { id: '2', title: 'Laptop Stand' },
   ]);
 
   const createComponent = createComponentFactory({
     component: CatalogComponent,
     providers: [
       mockProvider(ProductService, {
-        filterProducts: signal(mockProducts),
+        products: signal(mockProducts),
         categories: signal(['Electronics', 'Accessories']),
         loading: signal(false),
         error: signal(null),
-        filterParams: signal({
-          searchTerm: '',
-          category: '',
-          minPrice: 0,
-          maxPrice: Number.MAX_SAFE_INTEGER,
-          sortBy: 'title',
-          sortOrder: 'asc',
-        }),
-        updateSearchTerm: jest.fn(),
-        updateCategory: jest.fn(),
-        updateSort: jest.fn(),
-        resetFilters: jest.fn(),
+        filterParams: filterParamsSignal,
+        currentPage: signal(0),
+        pageSize: signal(20),
+        totalCount: signal(2),
+        totalPages: signal(1),
+        updateSearchTerm: jest.fn((term: string) =>
+          filterParamsSignal.update((p) => ({ ...p, searchTerm: term }))
+        ),
+        updateCategory: jest.fn((category: string) =>
+          filterParamsSignal.update((p) => ({ ...p, category }))
+        ),
+        updateSort: jest.fn((sortBy: SortField, sortOrder: SortOrder) =>
+          filterParamsSignal.update((p) => ({ ...p, sortBy, sortOrder }))
+        ),
+        resetFilters: jest.fn(() => filterParamsSignal.set({ ...defaultFilterParams })),
         retryLoad: jest.fn(),
       }),
       mockProvider(FavouriteService, {
@@ -55,6 +65,7 @@ describe(CatalogComponent.name, () => {
   });
 
   beforeEach(() => {
+    filterParamsSignal.set({ ...defaultFilterParams });
     spectator = createComponent();
     productService = spectator.inject(ProductService);
     favouriteService = spectator.inject(FavouriteService);

@@ -24,7 +24,7 @@ This document tracks all planned improvements for the Product Explorer applicati
 ## 1. CSS Cleanup & Redundant Code Removal
 
 ### What
-Audit all SCSS files across the application to remove dead rules, consolidate duplicated styles, and enforce consistent use of the existing CSS custom properties (design tokens) defined in `styles.scss`.
+Audit all SCSS files across the application to remove dead rules, consolidate duplicated styles, and enforce consistent use of the existing SCSS custom properties (design tokens) defined in `styles.scss`.
 
 ### Why
 - Redundant CSS increases bundle size and makes design changes harder.
@@ -40,6 +40,7 @@ Audit all SCSS files across the application to remove dead rules, consolidate du
    - Dead rules for elements that no longer exist in the template.
 3. Remove or consolidate findings.
 4. Verify visuals against all three breakpoints (mobile / tablet / desktop) after changes.
+5. Make use of reusable stylesheets where applicable.
 
 ### Files in Scope
 - `src/styles.scss` (global tokens)
