@@ -16,6 +16,7 @@ This document tracks all planned improvements for the Product Explorer applicati
 10. [Playwright E2E Tests](#10-playwright-e2e-tests)
 11. [Update README & SOLUTION.md](#11-update-readme--solutionmd)
 12. [Backend Gaps — Checkout Integration](#12-backend-gaps--checkout-integration)
+13. [Add Mock backend data](#13-mock-backend)
 
 ---
 
@@ -573,3 +574,5 @@ All five admin list pages (Orders, Users, Catalog, Categories, Coupons) share th
 - Changing page size resets to page 1.
 - Selected page size is reflected in the visible rows immediately.
 - No regressions on existing pagination behaviour.
+
+## 13. Add Mock backend data

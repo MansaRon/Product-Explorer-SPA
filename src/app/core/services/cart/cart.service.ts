@@ -2,6 +2,7 @@ import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angul
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { catchError, EMPTY, tap } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
+import { NotificationService } from '../notification/notification.service';
 import { CartItem, CartResponse } from '../../models/cartitem';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { silentRequest } from '../interceptor/error/error.interceptor';
@@ -12,6 +13,7 @@ import { silentRequest } from '../interceptor/error/error.interceptor';
 export class CartService {
   private readonly http = inject(HttpClient);
   private readonly authService = inject(AuthService);
+  private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly cartItemsSignal = signal<CartItem[]>([]);
@@ -75,7 +77,10 @@ export class CartService {
 
   addToCart(productId: string, quantity = 1): void {
     const user = this.authService.currentUser();
-    if (!user?.id) return;
+    if (!user?.id) {
+      this.notifications.info('Please sign in to add items to your cart');
+      return;
+    }
 
     const params = new HttpParams().set('quantity', quantity);
     this.http
