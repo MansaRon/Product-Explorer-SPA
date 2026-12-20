@@ -4,7 +4,14 @@
       <h1 class="page-title">Coupons</h1>
       <p class="page-description">Create and manage promo codes and discount coupons</p>
     </div>
-    <button type="button" class="btn-primary" (click)="list.openCreate()">+ Add Coupon</button>
+    <button
+      type="button"
+      class="btn-primary"
+      data-testid="admin-coupons-add"
+      (click)="list.openCreate()"
+    >
+      + Add Coupon
+    </button>
   </div>
 
   @if (list.feedback()) {
@@ -23,7 +30,14 @@
         <h2 class="form-panel__title">
           {{ list.isEditing() ? 'Edit Coupon' : 'New Coupon' }}
         </h2>
-        <button type="button" class="form-panel__close" (click)="list.closeForm()">✕</button>
+        <button
+          type="button"
+          class="form-panel__close"
+          data-testid="admin-coupons-close-form"
+          (click)="list.closeForm()"
+        >
+          ✕
+        </button>
       </div>
 
       <form [formGroup]="list.form" (ngSubmit)="list.submit()" class="form-panel__body">
@@ -39,6 +53,7 @@
               id="code"
               type="text"
               class="form-input"
+              data-testid="admin-coupons-form-code"
               formControlName="code"
               placeholder="e.g. SAVE50"
             />
@@ -57,6 +72,7 @@
               id="amount"
               type="number"
               class="form-input"
+              data-testid="admin-coupons-form-amount"
               formControlName="amount"
               placeholder="0.00"
               min="0.01"
@@ -130,8 +146,20 @@
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn-secondary" (click)="list.closeForm()">Cancel</button>
-          <button type="submit" class="btn-primary" [disabled]="list.isMutating()">
+          <button
+            type="button"
+            class="btn-secondary"
+            data-testid="admin-coupons-form-cancel"
+            (click)="list.closeForm()"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn-primary"
+            data-testid="admin-coupons-form-submit"
+            [disabled]="list.isMutating()"
+          >
             {{ list.isEditing() ? 'Save Changes' : 'Create Coupon' }}
           </button>
         </div>
@@ -186,6 +214,7 @@
           <button
             type="button"
             class="btn-action btn-action--edit"
+            data-testid="admin-coupons-edit"
             (click)="list.openEdit(list.asCoupon(row))"
           >
             Edit
@@ -193,6 +222,7 @@
           <button
             type="button"
             class="btn-action btn-action--delete"
+            data-testid="admin-coupons-delete"
             [disabled]="list.isMutating()"
             (click)="list.openDeleteConfirm(list.asCoupon(row).id)"
           >

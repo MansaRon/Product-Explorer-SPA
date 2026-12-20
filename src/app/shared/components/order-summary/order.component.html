@@ -11,6 +11,7 @@
       <button
         type="button"
         class="edit-button"
+        data-testid="review-edit-shipping"
         (click)="handleEditShipping()"
         aria-label="Edit shipping address"
       >
@@ -44,6 +45,7 @@
       <button
         type="button"
         class="edit-button"
+        data-testid="review-edit-delivery"
         (click)="handleEditDelivery()"
         aria-label="Edit delivery method"
       >
@@ -72,6 +74,7 @@
       <button
         type="button"
         class="edit-button"
+        data-testid="review-edit-payment"
         (click)="handleEditPayment()"
         aria-label="Edit payment method"
       >
@@ -115,13 +118,21 @@
       <div class="coupon-applied">
         <span class="coupon-applied__code">{{ appliedCouponCode() }}</span>
         <span class="coupon-applied__saving"> − {{ appliedDiscount() | currency: 'R' }} off </span>
-        <button type="button" class="coupon-remove" (click)="removeCoupon()">Remove</button>
+        <button
+          type="button"
+          class="coupon-remove"
+          data-testid="review-remove-coupon"
+          (click)="removeCoupon()"
+        >
+          Remove
+        </button>
       </div>
     } @else {
       <div class="coupon-input-row">
         <input
           type="text"
           class="coupon-input"
+          data-testid="review-coupon-input"
           placeholder="Enter promo code"
           [formControl]="couponControl"
           autocomplete="off"
@@ -130,6 +141,7 @@
         <button
           type="button"
           class="coupon-apply"
+          data-testid="review-apply-coupon"
           [disabled]="!couponValidation()?.valid || isCouponApplying()"
           (click)="applyCoupon()"
         >

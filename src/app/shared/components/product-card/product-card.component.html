@@ -2,6 +2,7 @@
   <a
     [routerLink]="routeLink()"
     class="product-link"
+    data-testid="product-card-link"
     [attr.aria-label]="'View details for ' + vm().title"
   >
     <div class="product-image-container">
@@ -9,6 +10,7 @@
       <button
         type="button"
         class="favorite-button"
+        data-testid="product-card-favorite"
         [class.favorite-button--active]="isFavorite()"
         (click)="handleFavoriteClick($event)"
         [attr.aria-label]="

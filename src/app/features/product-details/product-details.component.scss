@@ -93,7 +93,7 @@
   border-radius: 50%;
   background-color: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(4px);
-  color: #fff;
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,7 +140,7 @@
     transform var(--transition-fast);
 
   &--active {
-    background-color: #fff;
+    background-color: var(--color-white);
     transform: scale(1.25);
   }
 

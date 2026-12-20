@@ -4,7 +4,9 @@
       <h1 class="page-title">Catalog</h1>
       <p class="page-description">Add, edit, and manage the product catalog</p>
     </div>
-    <a routerLink="/admin/catalog/new" class="btn-add">+ Add Product</a>
+    <a routerLink="/admin/catalog/new" class="btn-add" data-testid="admin-catalog-add-product"
+      >+ Add Product</a
+    >
   </div>
 
   @if (list.actionMessage()) {
@@ -25,6 +27,7 @@
     />
     <select
       class="category-select"
+      data-testid="admin-catalog-category-filter"
       [value]="list.categoryFilter()"
       (change)="list.onCategoryChange($event)"
       aria-label="Filter by category"
@@ -79,15 +82,24 @@
 
       <ng-template appTableCell="actions" let-row>
         <div class="action-cell">
-          <a [routerLink]="['/admin/catalog', asProduct(row).id, 'reviews']" class="view-btn">
+          <a
+            [routerLink]="['/admin/catalog', asProduct(row).id, 'reviews']"
+            class="view-btn"
+            data-testid="admin-catalog-reviews-link"
+          >
             Reviews
           </a>
-          <a [routerLink]="['/admin/catalog', asProduct(row).id, 'edit']" class="edit-btn">
+          <a
+            [routerLink]="['/admin/catalog', asProduct(row).id, 'edit']"
+            class="edit-btn"
+            data-testid="admin-catalog-edit-link"
+          >
             Edit
           </a>
           <button
             type="button"
             class="btn-action btn-action--delete"
+            data-testid="admin-catalog-delete"
             (click)="list.openDeleteConfirm(asProduct(row).id)"
             [attr.aria-label]="'Delete ' + asProduct(row).title"
           >

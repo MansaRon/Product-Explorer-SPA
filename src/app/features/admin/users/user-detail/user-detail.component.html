@@ -1,5 +1,5 @@
 <div class="container">
-  <a [routerLink]="['/admin/users']" class="back-link">
+  <a [routerLink]="['/admin/users']" class="back-link" data-testid="admin-user-detail-back">
     <app-arrow-left-icon [width]="16" [height]="16" color="currentColor" />
     Back to Users
   </a>
@@ -151,6 +151,7 @@
             <button
               type="submit"
               class="btn-primary"
+              data-testid="admin-user-detail-save"
               [disabled]="forms.resetForm.invalid || forms.resetForm.pristine || isMutating()"
             >
               Save Changes
@@ -183,6 +184,7 @@
             <button
               type="button"
               class="btn-success"
+              data-testid="admin-user-detail-reinstate"
               [disabled]="isMutating()"
               (click)="forms.openUnblockConfirm()"
             >
@@ -192,6 +194,7 @@
             <button
               type="button"
               class="btn-danger"
+              data-testid="admin-user-detail-suspend"
               [disabled]="isMutating()"
               (click)="forms.openBlockConfirm()"
             >
@@ -218,6 +221,7 @@
           <button
             type="button"
             class="btn-secondary"
+            data-testid="admin-user-detail-reset-password"
             [disabled]="isMutating()"
             (click)="forms.triggerPasswordReset()"
           >

@@ -24,6 +24,7 @@
     />
     <select
       class="status-select"
+      data-testid="admin-users-status-filter"
       [value]="list.statusFilter()"
       (change)="list.onStatusChange($event)"
       aria-label="Filter by status"
@@ -71,11 +72,17 @@
 
       <ng-template appTableCell="actions" let-row>
         <div class="action-cell">
-          <a [routerLink]="['/admin/users', list.asUser(row).id]" class="view-btn">View</a>
+          <a
+            [routerLink]="['/admin/users', list.asUser(row).id]"
+            class="view-btn"
+            data-testid="admin-users-view"
+            >View</a
+          >
           @if (list.asUser(row).status === 'SUSPENDED') {
             <button
               type="button"
               class="btn-action btn-action--reinstate"
+              data-testid="admin-users-reinstate"
               (click)="list.openUnblockConfirm(list.asUser(row).id)"
             >
               Reinstate
@@ -84,6 +91,7 @@
             <button
               type="button"
               class="btn-action btn-action--suspend"
+              data-testid="admin-users-suspend"
               (click)="list.openBlockConfirm(list.asUser(row).id)"
             >
               Suspend

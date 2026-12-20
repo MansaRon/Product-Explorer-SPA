@@ -13,6 +13,7 @@
           id="fullName"
           formControlName="fullName"
           class="form-input"
+          data-testid="shipping-full-name"
           [class.form-input--error]="hasError('fullName')"
           [attr.aria-invalid]="hasError('fullName')"
           [attr.aria-describedby]="hasError('fullName') ? 'fullName-error' : null"
@@ -37,6 +38,7 @@
           id="phoneNumber"
           formControlName="phoneNumber"
           class="form-input"
+          data-testid="shipping-phone"
           [class.form-input--error]="hasError('phoneNumber')"
           [attr.aria-invalid]="hasError('phoneNumber')"
           [attr.aria-describedby]="hasError('phoneNumber') ? 'phoneNumber-error' : null"
@@ -59,6 +61,7 @@
           id="email"
           formControlName="email"
           class="form-input"
+          data-testid="shipping-email"
           [class.form-input--error]="hasError('email')"
           [attr.aria-invalid]="hasError('email')"
           [attr.aria-describedby]="hasError('email') ? 'email-error' : null"
@@ -88,6 +91,7 @@
           id="streetAddress"
           formControlName="streetAddress"
           class="form-input"
+          data-testid="shipping-street-address"
           [class.form-input--error]="hasError('streetAddress')"
           [attr.aria-invalid]="hasError('streetAddress')"
           [attr.aria-describedby]="hasError('streetAddress') ? 'streetAddress-error' : null"
@@ -109,6 +113,7 @@
           id="apartment"
           formControlName="apartment"
           class="form-input"
+          data-testid="shipping-apartment"
           placeholder="Apt 4B"
         />
       </div>
@@ -125,6 +130,7 @@
           id="city"
           formControlName="city"
           class="form-input"
+          data-testid="shipping-city"
           [class.form-input--error]="hasError('city')"
           [attr.aria-invalid]="hasError('city')"
           [attr.aria-describedby]="hasError('city') ? 'city-error' : null"
@@ -146,6 +152,7 @@
           id="province"
           formControlName="province"
           class="form-select"
+          data-testid="shipping-province"
           [class.form-select--error]="hasError('province')"
           [attr.aria-invalid]="hasError('province')"
           [attr.aria-describedby]="hasError('province') ? 'province-error' : null"
@@ -174,6 +181,7 @@
           id="postalCode"
           formControlName="postalCode"
           class="form-input"
+          data-testid="shipping-postal-code"
           [class.form-input--error]="hasError('postalCode')"
           [attr.aria-invalid]="hasError('postalCode')"
           [attr.aria-describedby]="hasError('postalCode') ? 'postalCode-error' : null"
@@ -189,7 +197,14 @@
 
       <div class="form-field">
         <label for="country" class="form-label">Country</label>
-        <input type="text" id="country" formControlName="country" class="form-input" readonly />
+        <input
+          type="text"
+          id="country"
+          formControlName="country"
+          class="form-input"
+          data-testid="shipping-country"
+          readonly
+        />
       </div>
     </div>
   </fieldset>

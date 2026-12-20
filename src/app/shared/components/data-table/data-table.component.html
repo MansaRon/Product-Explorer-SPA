@@ -57,6 +57,7 @@
           Rows per page:
           <select
             class="pagination__size-select"
+            data-testid="data-table-page-size"
             (change)="onPageSizeChange($event)"
             aria-label="Rows per page"
           >
@@ -73,6 +74,7 @@
         <button
           type="button"
           class="page-btn"
+          data-testid="data-table-prev-page"
           [disabled]="currentPage() === 0"
           (click)="prevPage()"
           aria-label="Previous page"
@@ -83,6 +85,7 @@
         <button
           type="button"
           class="page-btn"
+          data-testid="data-table-next-page"
           [disabled]="currentPage() >= totalPages() - 1"
           (click)="nextPage()"
           aria-label="Next page"

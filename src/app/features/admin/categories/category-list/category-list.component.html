@@ -4,7 +4,14 @@
       <h1 class="page-title">Categories</h1>
       <p class="page-description">Manage product categories</p>
     </div>
-    <button type="button" class="btn-primary" (click)="list.openCreate()">+ Add Category</button>
+    <button
+      type="button"
+      class="btn-primary"
+      data-testid="admin-categories-add"
+      (click)="list.openCreate()"
+    >
+      + Add Category
+    </button>
   </div>
 
   @if (list.feedback()) {
@@ -23,7 +30,14 @@
         <h2 class="form-panel__title">
           {{ list.isEditing() ? 'Edit Category' : 'New Category' }}
         </h2>
-        <button type="button" class="form-panel__close" (click)="list.closeForm()">✕</button>
+        <button
+          type="button"
+          class="form-panel__close"
+          data-testid="admin-categories-close-form"
+          (click)="list.closeForm()"
+        >
+          ✕
+        </button>
       </div>
 
       <form [formGroup]="list.form" (ngSubmit)="list.submit()" class="form-panel__body">
@@ -34,6 +48,7 @@
               id="label"
               type="text"
               class="form-input"
+              data-testid="admin-categories-form-label"
               formControlName="label"
               placeholder="e.g. Apparel"
             />
@@ -53,6 +68,7 @@
               id="code"
               type="text"
               class="form-input"
+              data-testid="admin-categories-form-code"
               formControlName="code"
               placeholder="e.g. APPAREL"
             />
@@ -90,8 +106,20 @@
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn-secondary" (click)="list.closeForm()">Cancel</button>
-          <button type="submit" class="btn-primary" [disabled]="list.isMutating()">
+          <button
+            type="button"
+            class="btn-secondary"
+            data-testid="admin-categories-form-cancel"
+            (click)="list.closeForm()"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn-primary"
+            data-testid="admin-categories-form-submit"
+            [disabled]="list.isMutating()"
+          >
             {{ list.isEditing() ? 'Save Changes' : 'Create Category' }}
           </button>
         </div>
@@ -126,6 +154,7 @@
           <button
             type="button"
             class="btn-action btn-action--edit"
+            data-testid="admin-categories-edit"
             (click)="list.openEdit(list.asCategory(row))"
           >
             Edit
@@ -133,6 +162,7 @@
           <button
             type="button"
             class="btn-action"
+            data-testid="admin-categories-toggle-active"
             [class.btn-action--deactivate]="list.asCategory(row).active"
             [class.btn-action--activate]="!list.asCategory(row).active"
             [disabled]="list.isMutating()"

@@ -1,3 +1,5 @@
+@use '../../_admin-shared' as *;
+
 .container {
   display: flex;
   flex-direction: column;
@@ -5,21 +7,8 @@
   max-width: 900px;
 }
 
-// ── Back link ─────────────────────────────────────────────────────────────────
-
 .back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  text-decoration: none;
-  transition: color 0.15s;
   align-self: flex-start;
-
-  &:hover {
-    color: var(--color-primary);
-  }
 }
 
 // ── Page header ───────────────────────────────────────────────────────────────
@@ -28,27 +17,6 @@
   font-size: var(--font-size-2xl);
   font-weight: 700;
   color: var(--color-text);
-}
-
-// ── Alerts ────────────────────────────────────────────────────────────────────
-
-.alert {
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
-  border: 1px solid;
-
-  &--success {
-    background-color: var(--color-success-tint);
-    color: var(--color-success);
-    border-color: var(--color-success);
-  }
-
-  &--error {
-    background-color: var(--color-danger-tint);
-    color: var(--color-danger);
-    border-color: var(--color-danger);
-  }
 }
 
 .loading-state {
@@ -92,7 +60,7 @@
   gap: var(--spacing-md);
 }
 
-// ── Form elements ─────────────────────────────────────────────────────────────
+// ── Form elements (override shared where this form differs) ───────────────────
 
 .form-group {
   display: flex;
@@ -106,6 +74,7 @@
   color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  display: block; // prevent shared flex from leaking
 }
 
 .required {
@@ -228,7 +197,7 @@
   height: 18px;
   border-radius: 50%;
   background-color: var(--color-danger);
-  color: #fff;
+  color: var(--color-white);
   border: none;
   cursor: pointer;
   font-size: 9px;
@@ -236,10 +205,10 @@
   align-items: center;
   justify-content: center;
   line-height: 1;
-  transition: background-color 0.15s;
+  transition: opacity 0.15s;
 
   &:hover {
-    background-color: var(--color-danger-dark, #c0392b);
+    opacity: 0.85;
   }
 }
 
@@ -268,27 +237,6 @@
   justify-content: flex-end;
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-border);
-}
-
-.btn-primary {
-  padding: var(--spacing-sm) var(--spacing-xl);
-  background-color: var(--color-primary);
-  color: var(--color-bg);
-  border: none;
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s;
-
-  &:hover:not(:disabled) {
-    background-color: var(--color-primary-dark);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
 }
 
 // ── Upload overlay ────────────────────────────────────────────────────────────

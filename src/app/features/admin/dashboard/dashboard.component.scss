@@ -1,3 +1,5 @@
+@use '../_admin-shared' as *;
+
 .dashboard {
   display: flex;
   flex-direction: column;
@@ -11,17 +13,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-}
-
-.page-title {
-  font-size: var(--font-size-2xl);
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.page-description {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
 }
 
 // ── Skeleton ─────────────────────────────────────────────────────────────────
@@ -47,15 +38,6 @@
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
 }
 
 // ── Metric cards ─────────────────────────────────────────────────────────────
@@ -125,8 +107,8 @@
     color: var(--color-secondary);
   }
   &--info {
-    background-color: rgba(14, 165, 233, 0.12);
-    color: #0ea5e9;
+    background-color: var(--color-info-tint);
+    color: var(--color-info);
   }
 }
 
@@ -272,7 +254,7 @@
     background-color: var(--color-primary);
   }
   &--info {
-    background-color: #0ea5e9;
+    background-color: var(--color-info);
   }
   &--secondary {
     background-color: var(--color-secondary);
@@ -373,8 +355,8 @@
     color: var(--color-primary);
   }
   &--processing {
-    background-color: rgba(14, 165, 233, 0.12);
-    color: #0ea5e9;
+    background-color: var(--color-info-tint);
+    color: var(--color-info);
   }
   &--shipped {
     background-color: var(--color-secondary-tint);

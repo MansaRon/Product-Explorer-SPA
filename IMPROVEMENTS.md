@@ -6,186 +6,16 @@ This document tracks all planned improvements for the Product Explorer applicati
 
 ## Table of Contents
 
-1. [CSS Cleanup & Redundant Code Removal](#1-css-cleanup--redundant-code-removal)
-2. [Replace `effect()` Syncing with `linkedSignal`](#2-replace-effect-syncing-with-linkedsignal)
-3. [Use `fromPartial` in Unit Tests](#3-use-frompartial-in-unit-tests)
+1. [Use `fromPartial` in Unit Tests](#3-use-frompartial-in-unit-tests)
 4. [Husky Pre-Push Git Hooks](#4-husky-pre-push-git-hooks)
 5. [Commit Message Templates (Conventional Commits)](#5-commit-message-templates-conventional-commits)
 6. [SonarQube Integration](#6-sonarqube-integration)
-7. [Add IDs to Selectors for E2E Testing](#7-add-ids-to-selectors-for-e2e-testing)
+7. [Global HTTP Interceptor](#8-global-http-interceptor)
 8. [Global HTTP Interceptor](#8-global-http-interceptor)
 9. [NestJS Backend](#9-nestjs-backend)
 10. [Playwright E2E Tests](#10-playwright-e2e-tests)
 11. [Update README & SOLUTION.md](#11-update-readme--solutionmd)
 12. [Backend Gaps — Checkout Integration](#12-backend-gaps--checkout-integration)
-
----
-
-## 1. CSS Cleanup & Redundant Code Removal
-
-### What
-Audit all SCSS files across the application to remove dead rules, consolidate duplicated styles, and enforce consistent use of the existing SCSS custom properties (design tokens) defined in `styles.scss`.
-
-### Why
-- Redundant CSS increases bundle size and makes design changes harder.
-- Inconsistent use of hardcoded values (colours, spacing) instead of CSS variables breaks the design system.
-- Cleaner styles reduce the risk of specificity conflicts and make responsive fixes easier.
-
-### How
-1. Audit `src/styles.scss` to confirm the full set of CSS custom properties (tokens).
-2. For each component SCSS file, check for:
-   - Hardcoded colour values that should reference a `--color-*` variable.
-   - Hardcoded spacing/sizing that should reference a `--spacing-*` or `--radius-*` variable.
-   - Duplicate rules that already exist globally.
-   - Dead rules for elements that no longer exist in the template.
-3. Remove or consolidate findings.
-4. Verify visuals against all three breakpoints (mobile / tablet / desktop) after changes.
-5. Make use of reusable stylesheets where applicable.
-
-### Files in Scope
-- `src/styles.scss` (global tokens)
-- All `*.component.scss` files under `src/app/`
-
-### Definition of Done
-- No hardcoded colour hex values outside of `styles.scss`.
-- No duplicate declarations across components.
-- All breakpoints visually correct.
-- Bundle size does not increase.
-
----
-
-## 2. Replace `effect()` Syncing with `linkedSignal`
-
-### What
-Replace manual state-synchronisation patterns — plain mutable properties kept in sync with `input()` signals via `effect()`, and duplicate local signals manually reset when service state resets — with Angular 19's `linkedSignal`.
-
-`linkedSignal` creates a writable signal whose value automatically resets to the source computation whenever the source changes, but can still be overridden manually by the user. This is the correct primitive for "default from source, but locally editable" state.
-
-### Why
-- `effect()` used purely to sync one signal into another is an anti-pattern; it adds an extra change-detection cycle and obscures ownership of state.
-- Plain mutable class properties (`selectedOption`, `selectedMethod`) are not reactive — templates using `OnPush` change detection won't update unless explicitly triggered.
-- Duplicate signals in `CatalogComponent` that mirror service state require manual coordination in `resetFilters()`. `linkedSignal` removes that coordination entirely.
-
-### Locations to Update
-
-#### A. `OptionsComponent` (`delivery-options/options.component.ts`)
-
-The `selectedOption` property is a plain mutable variable synced from `initialData` via `effect()`. The `effect()` is doing nothing but a sync — exactly what `linkedSignal` is for.
-
-```typescript
-// Before
-protected selectedOption: DeliveryOption | undefined;
-
-constructor() {
-  effect(() => {
-    const data = this.initialData();
-    if (data) {
-      this.selectedOption = data;
-      this.formValidity.emit(true);
-    } else {
-      this.formValidity.emit(false);
-    }
-  });
-}
-```
-
-```typescript
-// After
-import { linkedSignal } from '@angular/core';
-
-protected selectedOption = linkedSignal(() => this.initialData());
-```
-
-`selectedOption` now automatically resets to the latest `initialData()` whenever the parent rerenders with new data, and `selectOption()` can still call `selectedOption.set(option)` to record a user pick.
-
----
-
-#### B. `PaymentMethodComponent` (`payment-methods/payment.component.ts`)
-
-Same pattern as above — `selectedMethod` is a plain property synced from `initialData` via `effect()`.
-
-```typescript
-// Before
-protected selectedMethod: PaymentMethod | undefined;
-
-constructor() {
-  effect(() => {
-    const data = this.initialData();
-    if (data) this.selectedMethod = data;
-  });
-}
-```
-
-```typescript
-// After
-protected selectedMethod = linkedSignal(() => this.initialData());
-```
-
----
-
-#### C. `CatalogComponent` (`catalog/catalog.component.ts`)
-
-`searchTerm`, `selectedCategory`, `selectedSort`, and `selectedOrder` are plain `signal()`s that shadow the service's `filterParams`. They are manually reset inside `resetFilters()`. With `linkedSignal`, each local UI signal can be linked to its corresponding field in the service's `filterParams` signal, so a `productService.resetFilters()` call automatically resets the component signals too — no manual coordination needed.
-
-```typescript
-// Before
-protected readonly searchTerm = signal('');
-protected readonly selectedCategory = signal('');
-protected readonly selectedSort = signal<SortField>('name');
-protected readonly selectedOrder = signal<SortOrder>('asc');
-
-protected resetFilters(): void {
-  this.searchTerm.set('');          // manual reset
-  this.selectedCategory.set('');    // manual reset
-  this.selectedSort.set('name');    // manual reset
-  this.selectedOrder.set('asc');    // manual reset
-  this.productService.resetFilters();
-}
-```
-
-```typescript
-// After
-import { linkedSignal } from '@angular/core';
-
-protected readonly searchTerm = linkedSignal(
-  () => this.filterParams().searchTerm
-);
-protected readonly selectedCategory = linkedSignal(
-  () => this.filterParams().category
-);
-protected readonly selectedSort = linkedSignal<SortField>(
-  () => this.filterParams().sortBy
-);
-protected readonly selectedOrder = linkedSignal<SortOrder>(
-  () => this.filterParams().sortOrder
-);
-
-protected resetFilters(): void {
-  this.productService.resetFilters();
-  // linkedSignals above automatically reflect the reset — no manual .set() needed
-}
-```
-
----
-
-### How
-
-1. Import `linkedSignal` from `@angular/core` (available since Angular 19.1).
-2. Replace each affected property as shown above.
-3. Remove the now-redundant `effect()` blocks.
-4. Update the `formValidity` emission logic: move it into `selectOption`/`selectMethod` and an initial `effect()` that watches the `linkedSignal` value (or use `computed()` for validity).
-5. Run `npm test` to verify no regressions.
-
-### Files in Scope
-- `src/app/shared/components/delivery-options/options.component.ts`
-- `src/app/shared/components/payment-methods/payment.component.ts`
-- `src/app/features/catalog/catalog.component.ts`
-
-### Definition of Done
-- No `effect()` used solely to sync one signal into another.
-- No plain mutable properties where a reactive signal should be used.
-- `CatalogComponent.resetFilters()` calls only `productService.resetFilters()`.
-- All unit and component tests pass.
 
 ---
 
@@ -416,55 +246,7 @@ docker run -d --name sonarqube \
 
 ---
 
-## 7. Add IDs to Selectors for E2E Testing
-
-### What
-Add `data-testid` attributes (or `id` attributes for truly unique elements) to interactive and meaningful elements across all component templates. These are used exclusively by E2E tests, keeping test selectors decoupled from CSS classes or element structure.
-
-### Why
-- CSS class selectors are fragile — a style refactor breaks tests.
-- `data-testid` attributes communicate intent: "this element is tested."
-- E2E tests become resilient to template restructuring.
-
-### Naming Convention
-```
-data-testid="<feature>-<component>-<element>"
-```
-
-Examples:
-```html
-<button data-testid="catalog-product-card-favorite-btn">
-<input data-testid="catalog-filter-search-input">
-<div data-testid="catalog-product-list-container">
-<button data-testid="cart-summary-checkout-btn">
-<div data-testid="order-confirmation-order-number">
-```
-
-### How
-1. Audit all component templates in `src/app/features/` and `src/app/shared/`.
-2. Add `data-testid` to:
-   - All interactive elements (buttons, inputs, links, selects).
-   - Key container elements used for visibility assertions.
-   - Dynamic content (product cards, list items) using interpolated IDs.
-3. Update existing Playwright tests to use `page.getByTestId()` selectors.
-
-### Playwright Usage
-```typescript
-// Before (fragile)
-await page.locator('.product-card button.favorite-btn').click();
-
-// After (robust)
-await page.getByTestId('catalog-product-card-favorite-btn').click();
-```
-
-### Definition of Done
-- All interactive elements in feature components have `data-testid` attributes.
-- All existing Playwright tests updated to use `getByTestId`.
-- No tests use CSS class selectors.
-
----
-
-## 8. Global HTTP Interceptor
+## 7. Global HTTP Interceptor
 
 ### What
 Create an Angular `HttpInterceptorFn` that runs on every outgoing HTTP request and incoming response. Once the NestJS backend (item 8) is connected, this interceptor handles cross-cutting concerns centrally.
@@ -690,13 +472,13 @@ Items will be tackled in the following sequence, one at a time:
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | CSS Cleanup & Redundant Code Removal | Pending |
-| 2 | Replace `effect()` Syncing with `linkedSignal` | Pending |
+| 1 | CSS Cleanup & Redundant Code Removal | ✅ Done |
+| 2 | Replace `effect()` Syncing with `linkedSignal` | ✅ Done |
 | 3 | `fromPartial` in Unit Tests | Pending |
 | 4 | Husky Pre-Push Git Hooks | Pending |
 | 5 | Commit Message Templates | Pending |
 | 6 | SonarQube Integration | Pending |
-| 7 | Add IDs to Selectors | Pending |
+| 7 | Add IDs to Selectors | ✅ Done |
 | 8 | Global HTTP Interceptor | Pending |
 | 9 | NestJS Backend | Pending |
 | 10 | Playwright E2E Tests | Pending |

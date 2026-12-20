@@ -34,6 +34,7 @@
       @for (order of sortedOrders(); track order.id) {
         <div
           class="order-card"
+          [attr.data-testid]="'orders-card-' + order.id"
           (click)="viewOrder(order)"
           (keydown.enter)="viewOrder(order)"
           tabindex="0"
@@ -70,6 +71,7 @@
             <button
               type="button"
               class="view-link"
+              data-testid="orders-view-details"
               (click)="$event.stopPropagation(); viewOrder(order)"
             >
               View details →

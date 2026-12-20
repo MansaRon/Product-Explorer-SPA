@@ -1,3 +1,5 @@
+@use '../../_admin-shared' as *;
+
 // ── Skeleton placeholders ─────────────────────────────────────────────────────
 
 %skeleton-block {
@@ -10,15 +12,6 @@
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
 }
 
 .skeleton-layout {
@@ -69,22 +62,6 @@
   font-size: var(--font-size-sm);
 }
 
-// ── Back link ─────────────────────────────────────────────────────────────────
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  text-decoration: none;
-  transition: color 0.15s;
-
-  &:hover {
-    color: var(--color-primary);
-  }
-}
-
 // ── Page layout ───────────────────────────────────────────────────────────────
 
 .container {
@@ -112,7 +89,7 @@
   height: 56px;
   border-radius: 50%;
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -203,8 +180,8 @@
     color: var(--color-primary);
   }
   &--processing {
-    background-color: rgba(14, 165, 233, 0.12);
-    color: #0ea5e9;
+    background-color: var(--color-info-tint);
+    color: var(--color-info);
   }
   &--shipped {
     background-color: var(--color-secondary-tint);
@@ -225,13 +202,6 @@
 }
 
 // ── Panel ─────────────────────────────────────────────────────────────────────
-
-.panel {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
 
 .panel__header {
   padding: var(--spacing-md) var(--spacing-lg);
@@ -375,7 +345,7 @@
 .btn-primary {
   @extend %btn-base;
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   margin-top: 1em;
 
   &:hover:not(:disabled) {
@@ -397,7 +367,7 @@
 .btn-danger {
   @extend %btn-base;
   background-color: var(--color-danger);
-  color: #fff;
+  color: var(--color-white);
 
   &:hover:not(:disabled) {
     opacity: 0.85;
@@ -407,7 +377,7 @@
 .btn-success {
   @extend %btn-base;
   background-color: var(--color-success);
-  color: #fff;
+  color: var(--color-white);
 
   &:hover:not(:disabled) {
     opacity: 0.85;

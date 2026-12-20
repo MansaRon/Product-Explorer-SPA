@@ -5,6 +5,7 @@
         type="radio"
         [name]="'payment'"
         [value]="method.id"
+        [attr.data-testid]="'payment-option-' + method.id"
         [checked]="isSelected(method.id)"
         (change)="selectMethod(method)"
         class="payment-radio"

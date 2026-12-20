@@ -5,6 +5,7 @@
         type="radio"
         [name]="'delivery'"
         [value]="option.id"
+        [attr.data-testid]="'delivery-option-' + option.id"
         [checked]="isSelected(option.id)"
         (change)="selectOption(option)"
         class="delivery-radio"

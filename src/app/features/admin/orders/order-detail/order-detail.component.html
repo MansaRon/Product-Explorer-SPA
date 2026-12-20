@@ -1,6 +1,6 @@
 <div class="container">
   <div class="page-nav">
-    <a routerLink="/admin/orders" class="back-link">
+    <a routerLink="/admin/orders" class="back-link" data-testid="admin-order-detail-back">
       <app-arrow-left-icon [width]="15" [height]="15" color="currentColor" />
       Orders
     </a>
@@ -283,7 +283,12 @@
             <form [formGroup]="forms.statusForm" (ngSubmit)="forms.submitStatus()">
               <div class="form-group">
                 <label class="form-label" for="newStatus">New status</label>
-                <select id="newStatus" class="form-select" formControlName="newStatus">
+                <select
+                  id="newStatus"
+                  class="form-select"
+                  data-testid="admin-order-detail-new-status"
+                  formControlName="newStatus"
+                >
                   <option value="" disabled>Select status...</option>
                   @for (s of forms.ORDER_STATUSES; track s) {
                     <option [value]="s">{{ s | titlecase }}</option>
@@ -303,6 +308,7 @@
               <button
                 type="submit"
                 class="action-btn action-btn--primary"
+                data-testid="admin-order-detail-update-status"
                 [disabled]="forms.statusForm.invalid || isMutating()"
               >
                 {{ isMutating() ? 'Updating...' : 'Update Status' }}
@@ -362,6 +368,7 @@
               <button
                 type="submit"
                 class="action-btn action-btn--primary"
+                data-testid="admin-order-detail-apply-pricing"
                 [disabled]="forms.pricingForm.invalid || isMutating()"
               >
                 {{ isMutating() ? 'Updating...' : 'Apply Adjustment' }}
@@ -389,6 +396,7 @@
             <button
               type="button"
               class="action-btn action-btn--danger"
+              data-testid="admin-order-detail-rebook"
               [disabled]="isMutating()"
               (click)="forms.openRebookConfirm()"
             >

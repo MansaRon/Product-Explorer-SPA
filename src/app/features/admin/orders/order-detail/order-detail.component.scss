@@ -1,3 +1,5 @@
+@use '../../_admin-shared' as *;
+
 .container {
   display: flex;
   flex-direction: column;
@@ -27,15 +29,6 @@
 }
 
 // ── Skeleton ──────────────────────────────────────────────────────────────────
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
 
 %skeleton-block {
   background: linear-gradient(
@@ -170,13 +163,6 @@
 }
 
 // ── Panel ─────────────────────────────────────────────────────────────────────
-
-.panel {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
 
 .panel-header {
   display: flex;
@@ -361,8 +347,8 @@
     color: var(--color-primary);
   }
   &--processing {
-    background-color: rgba(14, 165, 233, 0.12);
-    color: #0ea5e9;
+    background-color: var(--color-info-tint);
+    color: var(--color-info);
   }
   &--shipped {
     background-color: var(--color-secondary-tint);
@@ -381,7 +367,7 @@
     color: var(--color-text-secondary);
   }
   &--removed {
-    background-color: rgba(107, 114, 128, 0.12);
+    background-color: var(--color-secondary-tint);
     color: var(--color-text-secondary);
     font-style: italic;
     text-transform: none;
@@ -441,7 +427,7 @@
     background-color: var(--color-primary);
   }
   &--processing {
-    background-color: #0ea5e9;
+    background-color: var(--color-info);
   }
   &--shipped {
     background-color: var(--color-secondary);
@@ -584,7 +570,7 @@
 
   &--primary {
     background-color: var(--color-primary);
-    color: #fff;
+    color: var(--color-white);
 
     &:hover:not(:disabled) {
       background-color: var(--color-primary-dark);
@@ -593,7 +579,7 @@
 
   &--danger {
     background-color: var(--color-danger);
-    color: #fff;
+    color: var(--color-white);
 
     &:hover:not(:disabled) {
       opacity: 0.85;

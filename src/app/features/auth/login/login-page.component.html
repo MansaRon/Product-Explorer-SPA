@@ -13,10 +13,17 @@
     />
 
     <div class="auth-footer">
-      <a routerLink="/forgot-password" class="auth-link">Forgot your password?</a>
+      <a routerLink="/forgot-password" class="auth-link" data-testid="login-forgot-password"
+        >Forgot your password?</a
+      >
       <p class="auth-redirect">
         Don't have an account?
-        <a routerLink="/register" class="auth-link auth-link--bold">Create one</a>
+        <a
+          routerLink="/register"
+          class="auth-link auth-link--bold"
+          data-testid="login-create-account"
+          >Create one</a
+        >
       </p>
     </div>
   </div>

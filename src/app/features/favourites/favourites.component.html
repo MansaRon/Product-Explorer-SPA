@@ -18,6 +18,7 @@
           <button
             type="button"
             class="clear-button"
+            data-testid="favourites-clear-all"
             (click)="clearAllFavorites()"
             aria-label="Clear all favorites"
           >
@@ -34,7 +35,13 @@
       title="No favorites yet"
       description="Start adding products to your favorites by clicking the heart icon on any product"
     >
-      <a (click)="back()" (keydown.enter)="back()" class="browse-link" tabindex="0">
+      <a
+        (click)="back()"
+        (keydown.enter)="back()"
+        class="browse-link"
+        data-testid="favourites-browse-catalog"
+        tabindex="0"
+      >
         Browse Catalog
       </a>
     </app-empty-state>

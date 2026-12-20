@@ -1,5 +1,7 @@
 <div class="container">
-  <a routerLink="/admin/catalog" class="back-link">← Back to Catalog</a>
+  <a routerLink="/admin/catalog" class="back-link" data-testid="admin-product-form-back"
+    >← Back to Catalog</a
+  >
 
   <div class="page-header">
     <h1 class="page-title">{{ forms.isEditMode ? 'Edit Product' : 'Add Product' }}</h1>
@@ -42,6 +44,7 @@
                 id="title"
                 type="text"
                 class="form-input"
+                data-testid="admin-product-form-title"
                 formControlName="title"
                 placeholder="Product name"
               />
@@ -57,6 +60,7 @@
               <textarea
                 id="description"
                 class="form-input form-textarea"
+                data-testid="admin-product-form-description"
                 formControlName="description"
                 placeholder="Describe the product..."
                 rows="5"
@@ -77,6 +81,7 @@
                   id="price"
                   type="number"
                   class="form-input"
+                  data-testid="admin-product-form-price"
                   formControlName="price"
                   placeholder="0.00"
                   min="0.01"
@@ -95,6 +100,7 @@
                   id="quantity"
                   type="number"
                   class="form-input"
+                  data-testid="admin-product-form-quantity"
                   formControlName="quantity"
                   placeholder="0"
                   min="0"
@@ -127,7 +133,12 @@
               <label class="form-label" for="category"
                 >Category <span class="required">*</span></label
               >
-              <select id="category" class="form-input form-select" formControlName="category">
+              <select
+                id="category"
+                class="form-input form-select"
+                data-testid="admin-product-form-category"
+                formControlName="category"
+              >
                 <option value="">Select a category</option>
                 @for (cat of forms.categories(); track cat.code) {
                   <option [value]="cat.code">{{ cat.label }}</option>
@@ -189,6 +200,7 @@
                       <button
                         type="button"
                         class="thumb-remove"
+                        data-testid="admin-product-form-remove-image"
                         (click)="forms.removeFile(i)"
                         aria-label="Remove image"
                       >
@@ -198,7 +210,12 @@
                   }
                 </div>
                 @if (forms.selectedFiles().length > 1) {
-                  <button type="button" class="btn-clear-all" (click)="clearAllFiles()">
+                  <button
+                    type="button"
+                    class="btn-clear-all"
+                    data-testid="admin-product-form-clear-images"
+                    (click)="clearAllFiles()"
+                  >
                     Clear all
                   </button>
                 }
@@ -208,10 +225,16 @@
         </div>
 
         <div class="form-actions">
-          <a routerLink="/admin/catalog" class="btn-secondary">Cancel</a>
+          <a
+            routerLink="/admin/catalog"
+            class="btn-secondary"
+            data-testid="admin-product-form-cancel"
+            >Cancel</a
+          >
           <button
             type="submit"
             class="btn-primary"
+            data-testid="admin-product-form-submit"
             [disabled]="forms.adminProductService.isMutating()"
           >
             @if (forms.adminProductService.isMutating()) {

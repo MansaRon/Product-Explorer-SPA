@@ -171,8 +171,8 @@
     color: white;
 
     &:hover {
-      background-color: var(--color-primary-dark, #4f46e5);
-      border-color: var(--color-primary-dark, #4f46e5);
+      background-color: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
       color: white;
     }
   }
@@ -269,7 +269,7 @@
     color: var(--color-danger);
 
     &:hover {
-      background-color: #fef2f2;
+      background-color: var(--color-danger-tint);
     }
   }
 }

@@ -156,7 +156,12 @@
     <div class="panel">
       <div class="panel-header">
         <h2 class="panel-title">Top Selling Products</h2>
-        <a [routerLink]="adminRoutes.catalog" class="panel-link">View all</a>
+        <a
+          [routerLink]="adminRoutes.catalog"
+          class="panel-link"
+          data-testid="dashboard-view-all-products"
+          >View all</a
+        >
       </div>
       <div class="table-container">
         <table class="data-table">
@@ -191,7 +196,12 @@
     <div class="panel">
       <div class="panel-header">
         <h2 class="panel-title">Recent Orders</h2>
-        <a [routerLink]="adminRoutes.orders" class="panel-link">View all</a>
+        <a
+          [routerLink]="adminRoutes.orders"
+          class="panel-link"
+          data-testid="dashboard-view-all-orders"
+          >View all</a
+        >
       </div>
       @if (isLoadingOrders()) {
         <div class="panel-empty">Loading…</div>

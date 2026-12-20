@@ -4,7 +4,12 @@
       <h1 class="page-title">Orders</h1>
       <p class="page-description">Manage and monitor all platform orders</p>
     </div>
-    <button type="button" class="btn-stale" (click)="list.openDeleteConfirm()">
+    <button
+      type="button"
+      class="btn-stale"
+      data-testid="admin-orders-delete-stale"
+      (click)="list.openDeleteConfirm()"
+    >
       <app-trash-icon [width]="15" [height]="15" color="currentColor" />
       Delete Stale
     </button>
@@ -28,6 +33,7 @@
     />
     <select
       class="status-select"
+      data-testid="admin-orders-status-filter"
       [value]="list.statusFilter()"
       (change)="list.onStatusChange($event)"
       aria-label="Filter by status"
@@ -65,7 +71,12 @@
       </ng-template>
 
       <ng-template appTableCell="actions" let-row>
-        <a [routerLink]="['/admin/orders', asOrder(row).id]" class="view-btn">View</a>
+        <a
+          [routerLink]="['/admin/orders', asOrder(row).id]"
+          class="view-btn"
+          data-testid="admin-orders-view"
+          >View</a
+        >
       </ng-template>
     </app-data-table>
   </div>
