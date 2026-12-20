@@ -7,6 +7,7 @@ import { signal, WritableSignal } from '@angular/core';
 import { User } from '../../models/user';
 import { of } from 'rxjs';
 import { fromPartial } from '@total-typescript/shoehorn';
+import { NotificationService } from '../notification/notification.service';
 
 const mockUser: User = fromPartial({
   id: 'user-123',
@@ -19,6 +20,7 @@ describe(FavouriteService.name, () => {
   const createService = createServiceFactory({
     service: FavouriteService,
     providers: [
+      mockProvider(NotificationService),
       mockProvider(AuthService, {
         currentUser: signal<User | null>(null),
         isAuthenticated: signal(false),
