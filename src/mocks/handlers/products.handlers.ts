@@ -101,6 +101,45 @@ export const productsHandlers = [
     return HttpResponse.json(ok(updated, 'Product updated'));
   }),
 
+  http.post(`${BASE}/products/:productId/reviews/:userId`, async ({ params, request }) => {
+    const productId = params['productId'] as string;
+    const userId = params['userId'] as string;
+    const body = (await request.json()) as { userName: string; rating: number; comment?: string };
+
+    const product = mockStore.products.find((p) => p.id === productId);
+    if (!product)
+      return HttpResponse.json(
+        { status: 'error', statusCode: 404, message: 'Product not found' },
+        { status: 404 }
+      );
+
+    if ((product.reviews ?? []).some((r) => r.userId === userId))
+      return HttpResponse.json(
+        { status: 'error', statusCode: 400, message: 'You have already reviewed this product.' },
+        { status: 400 }
+      );
+
+    const review = {
+      userId,
+      userName: body.userName,
+      rating: body.rating,
+      comment: body.comment ?? '',
+      reviewDate: new Date().toISOString(),
+      hidden: false,
+    };
+    if (!product.reviews) product.reviews = [];
+    product.reviews.push(review);
+
+    return HttpResponse.json({
+      status: '200 OK',
+      statusCode: 200,
+      message: 'Review added.',
+      timestamp: new Date().toISOString(),
+      data: review,
+      reviews: null,
+    });
+  }),
+
   http.delete(`${BASE}/products/product/:id`, ({ params }) => {
     const idx = mockStore.products.findIndex((p) => p.id === params['id']);
     if (idx === -1)

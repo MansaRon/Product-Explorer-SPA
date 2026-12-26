@@ -4,6 +4,13 @@ export interface Review {
   rating: number;
   comment: string;
   reviewDate: string;
+  hidden?: boolean;
+}
+
+export interface RatingDTO {
+  userName: string;
+  rating: number;
+  comment?: string;
 }
 
 export interface Product {

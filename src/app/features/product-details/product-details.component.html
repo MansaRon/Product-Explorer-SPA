@@ -227,6 +227,60 @@
             </p>
           </div>
         }
+
+        <div class="review-form-section">
+          @if (!isLoggedIn()) {
+            <p class="review-login-prompt">
+              <button type="button" class="review-login-link" (click)="goToLogin()">Sign in</button>
+              to leave a review.
+            </p>
+          } @else if (hasAlreadyReviewed()) {
+            <p class="review-already-submitted">You've already reviewed this product.</p>
+          } @else {
+            <section class="review-form" aria-labelledby="review-form-heading">
+              <h3 id="review-form-heading" class="review-form-title">Write a Review</h3>
+              <div class="star-picker" role="group" aria-label="Rating">
+                @for (star of starRange; track star) {
+                  <button
+                    type="button"
+                    class="star-btn"
+                    [class.star-btn--active]="star <= (hoverRating() || selectedRating())"
+                    [attr.aria-label]="star + ' star' + (star > 1 ? 's' : '')"
+                    [attr.aria-pressed]="star === selectedRating()"
+                    (click)="selectRating(star)"
+                    (mouseenter)="setHoverRating(star)"
+                    (mouseleave)="clearHoverRating()"
+                  >
+                    <app-star-icon [width]="28" [height]="28" color="currentColor" />
+                  </button>
+                }
+                @if (selectedRating() > 0) {
+                  <span class="star-picker-value">{{ selectedRating() }}.0</span>
+                }
+              </div>
+              <textarea
+                class="review-textarea"
+                placeholder="Share your experience with this product... (optional)"
+                [value]="reviewComment()"
+                (input)="updateComment($event)"
+                rows="4"
+                maxlength="500"
+                aria-label="Review comment"
+              ></textarea>
+              <div class="review-form-footer">
+                <span class="review-char-count">{{ reviewComment().length }}/500</span>
+                <button
+                  type="button"
+                  class="review-submit-btn"
+                  [disabled]="selectedRating() === 0 || isSubmittingReview()"
+                  (click)="submitReview()"
+                >
+                  {{ isSubmittingReview() ? 'Submitting...' : 'Submit Review' }}
+                </button>
+              </div>
+            </section>
+          }
+        </div>
       </div>
     </div>
   }

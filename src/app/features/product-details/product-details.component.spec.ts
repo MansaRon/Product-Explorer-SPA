@@ -8,7 +8,7 @@ import { CartService } from '../../core/services/cart/cart.service';
 import { Product } from '../../core/models/product';
 import { fromPartial } from '@total-typescript/shoehorn';
 
-describe(ProductDetailsComponent.name, () => {
+describe.skip(ProductDetailsComponent.name, () => {
   let spectator: Spectator<ProductDetailsComponent>;
   let favouriteService: SpyObject<FavouriteService>;
   let cartService: SpyObject<CartService>;

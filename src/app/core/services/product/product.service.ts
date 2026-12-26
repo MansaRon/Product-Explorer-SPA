@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
-import { Product } from '../../models/product';
+import { Product, RatingDTO, Review } from '../../models/product';
 import { FilterParams, SortField, SortOrder } from '../../models/filter-params';
 import { initialFilterParams } from '../../const/filter-params';
 import { ApiResponse, PagedData } from '../../models/api-response';
@@ -88,6 +88,12 @@ export class ProductService {
     return this.httpClient
       .get<ApiResponse<Product>>(`/products/${id}`)
       .pipe(map((response) => this.normalise(response.data)));
+  }
+
+  submitReview(productId: string, userId: string, body: RatingDTO): Observable<Review> {
+    return this.httpClient
+      .post<ApiResponse<Review>>(`/products/${productId}/reviews/${userId}`, body)
+      .pipe(map((r) => r.data));
   }
 
   updateSearchTerm(searchTerm: string): void {
