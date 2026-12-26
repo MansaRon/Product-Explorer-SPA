@@ -100,16 +100,28 @@ export const adminHandlers = [
   }),
 
   http.patch(`${BASE}/admin/users/:id/block`, async ({ params, request }) => {
-    const body = (await request.json()) as { blocked: boolean; reason?: string };
+    const body = (await request.json()) as { reason?: string };
     const user = mockStore.users.find((u) => u.id === params['id']);
     if (!user)
       return HttpResponse.json(
         { status: 'error', statusCode: 404, message: 'User not found' },
         { status: 404 }
       );
-    user.status = body.blocked ? 'SUSPENDED' : 'ACTIVE';
-    if (body.blocked && body.reason) (user as AdminUserApi).blockedReason = body.reason;
-    return HttpResponse.json(ok(user, body.blocked ? 'User blocked' : 'User unblocked'));
+    user.status = 'SUSPENDED';
+    if (body.reason) (user as AdminUserApi).blockedReason = body.reason;
+    return HttpResponse.json(ok(user, 'User blocked'));
+  }),
+
+  http.patch(`${BASE}/admin/users/:id/unblock`, ({ params }) => {
+    const user = mockStore.users.find((u) => u.id === params['id']);
+    if (!user)
+      return HttpResponse.json(
+        { status: 'error', statusCode: 404, message: 'User not found' },
+        { status: 404 }
+      );
+    user.status = 'ACTIVE';
+    delete (user as AdminUserApi).blockedReason;
+    return HttpResponse.json(ok(user, 'User unblocked'));
   }),
 
   http.patch(`${BASE}/admin/users/:id/reset`, async ({ params, request }) => {

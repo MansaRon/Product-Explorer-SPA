@@ -12,6 +12,12 @@
 * Conflict Resolution
 * Idempotency
 * Find a means of optimising the stylesheets so they dont exceed the size limit
+* Add skeleton loaders
+* Add optimistic UI
+* Prevent layout shifts
+* Make layouts responsive
+* Create proper empty states
+* Add smooth page transitions
 
 <!-- SMART has the container name -->
 <!-- DUMB have the form, options, methods and summary name to them -->

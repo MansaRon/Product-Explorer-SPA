@@ -137,12 +137,15 @@ export class AdminUserService {
   }
 
   unblockUser(id: string): Observable<AdminUserApi> {
-    const body: UserBlockRequest = { blocked: false };
     this.isMutatingSignal.set(true);
     return this.http
-      .patch<AdminUserApiResponse>(`/admin/users/${id}/block`, body, {
-        context: skipNotFoundRedirect(),
-      })
+      .patch<AdminUserApiResponse>(
+        `/admin/users/${id}/unblock`,
+        {},
+        {
+          context: skipNotFoundRedirect(),
+        }
+      )
       .pipe(
         tap((r) => {
           this.selectedUserSignal.set(r.data);
