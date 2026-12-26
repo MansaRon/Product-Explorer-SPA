@@ -11,7 +11,7 @@
 * Data Synchronization
 * Conflict Resolution
 * Idempotency
-* Have mockdata so anyone can clone the repo and play around without having a backend
+* Find a means of optimising the stylesheets so they dont exceed the size limit
 
 <!-- SMART has the container name -->
 <!-- DUMB have the form, options, methods and summary name to them -->
