@@ -76,11 +76,24 @@ export class AdminProductService {
   loadProduct(id: string): void {
     this.isLoadingDetailSignal.set(true);
     this.selectedProductSignal.set(null);
+    this.reviewsSignal.set([]);
     this.http
       .get<AdminProductApiResponse>(`/products/${id}`)
       .pipe(
         tap((r) => {
           this.selectedProductSignal.set(r.data);
+          this.reviewsSignal.set(
+            (r.data.reviews ?? []).map((rev) => ({
+              id: rev.userId,
+              userId: rev.userId,
+              userName: rev.userName,
+              rating: rev.rating,
+              comment: rev.comment,
+              reviewDate: rev.reviewDate,
+              flagged: rev.hidden === true,
+              verifiedPurchase: false,
+            }))
+          );
           this.isLoadingDetailSignal.set(false);
         }),
         takeUntilDestroyed(this.destroyRef),

@@ -32,7 +32,6 @@ export class AdminProductReviewsService {
 
   loadAll(): void {
     this.adminProductService.loadProduct(this.productId);
-    this.adminProductService.loadProductReviews(this.productId);
   }
 
   openRemoveConfirm(reviewId: string): void {
