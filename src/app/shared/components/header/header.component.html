@@ -1,17 +1,15 @@
 <header class="header" [class.header--menu-open]="isOpen()">
   <div class="container">
     <div class="header-content">
-      <a routerLink="/" class="logo" aria-label="Product Explorer Home">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="currentColor" />
-          <path d="M16 8L22 14L16 20L10 14L16 8Z" fill="white" />
-        </svg>
+      <a routerLink="/" class="logo" data-testid="header-logo" aria-label="Product Explorer Home">
+        <app-brand-logo [width]="32" [height]="32" />
         <span class="logo-text">Product Explorer</span>
       </a>
 
       <button
         class="mobile-menu-button"
         type="button"
+        data-testid="header-mobile-menu"
         (click)="toggleMobileMenu()"
         [attr.aria-expanded]="isOpen()"
         aria-controls="main-navigation"
@@ -45,7 +43,13 @@
         }
 
         <div class="nav-actions">
-          <button type="button" class="cart-icon-button" routerLink="/cart" aria-label="View cart">
+          <button
+            type="button"
+            class="cart-icon-button"
+            data-testid="header-cart"
+            routerLink="/cart"
+            aria-label="View cart"
+          >
             <div class="cart-icon-wrapper">
               <app-cart-icon [width]="20" [height]="20" color="currentColor" [filled]="false" />
               @if (cartCount() > 0) {
@@ -61,6 +65,7 @@
               <a
                 routerLink="/login"
                 class="profile-button"
+                data-testid="header-sign-in"
                 aria-label="Sign in or create an account"
               >
                 <app-user-circle-icon [width]="24" [height]="24" color="currentColor" />
@@ -69,6 +74,7 @@
               <button
                 type="button"
                 class="profile-button profile-button--avatar"
+                data-testid="header-profile-menu"
                 (click)="toggleProfileMenu()"
                 [attr.aria-expanded]="profileMenuOpen()"
                 aria-haspopup="true"
@@ -87,6 +93,7 @@
                   <hr class="dropdown-divider" />
                   <a
                     class="dropdown-item"
+                    data-testid="header-my-orders"
                     routerLink="/orders"
                     role="menuitem"
                     (click)="closeProfileMenu()"
@@ -97,6 +104,7 @@
                   <button
                     type="button"
                     class="dropdown-item dropdown-item--danger"
+                    data-testid="header-sign-out"
                     (click)="logout()"
                     role="menuitem"
                   >
@@ -110,6 +118,7 @@
           <button
             type="button"
             class="theme-toggle"
+            data-testid="header-theme-toggle"
             (click)="toggleTheme()"
             [attr.aria-label]="theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
           >

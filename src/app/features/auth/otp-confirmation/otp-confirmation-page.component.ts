@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth/auth.service';
@@ -11,12 +18,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   styleUrls: ['./otp-confirmation-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule, RouterLink],
+  encapsulation: ViewEncapsulation.Emulated,
 })
 export class OtpConfirmationPageComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly phone = this.route.snapshot.queryParamMap.get('phone') ?? '';
 
@@ -43,7 +52,7 @@ export class OtpConfirmationPageComponent {
 
     this.authService
       .confirmOtp(this.phone, this.form.value.otp!)
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
           this.router.navigate(['/login'], {

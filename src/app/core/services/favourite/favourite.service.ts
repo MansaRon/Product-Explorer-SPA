@@ -2,6 +2,7 @@ import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { catchError, EMPTY, tap } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
+import { NotificationService } from '../notification/notification.service';
 import {
   WishlistDeleteResponse,
   WishlistItem,
@@ -16,6 +17,7 @@ import { Product } from '../../models/product';
 export class FavouriteService {
   private readonly http = inject(HttpClient);
   private readonly authService = inject(AuthService);
+  private readonly notifications = inject(NotificationService);
 
   private readonly favSignal = signal<Set<string>>(new Set());
   private readonly wishlistItemsSignal = signal<WishlistItem[]>([]);
@@ -56,7 +58,10 @@ export class FavouriteService {
     if (this.isFavorite(productId)) return;
 
     const user = this.authService.currentUser();
-    if (!user?.id) return;
+    if (!user?.id) {
+      this.notifications.info('Please sign in to save items to your wishlist');
+      return;
+    }
 
     this.http
       .post<WishlistSingleResponse>('/wishlist', {

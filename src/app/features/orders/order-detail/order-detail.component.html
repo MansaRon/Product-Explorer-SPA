@@ -2,7 +2,9 @@
   @let o = order()!;
 
   <div class="container">
-    <a [routerLink]="ordersRoute" class="back-link">← Back to Orders</a>
+    <a [routerLink]="ordersRoute" class="back-link" data-testid="order-detail-back"
+      >← Back to Orders</a
+    >
 
     <div class="order-header">
       <div class="order-header__title">
@@ -148,15 +150,28 @@
     </div>
 
     <div class="order-actions">
-      <a [routerLink]="trackingRoute" class="button button--secondary"> Track Order </a>
-      <a [routerLink]="ordersRoute" class="button button--primary">Back to Orders</a>
+      <a
+        [routerLink]="trackingRoute"
+        class="button button--secondary"
+        data-testid="order-detail-track"
+      >
+        Track Order
+      </a>
+      <a
+        [routerLink]="ordersRoute"
+        class="button button--primary"
+        data-testid="order-detail-back-to-orders"
+        >Back to Orders</a
+      >
     </div>
   </div>
 }
 
 @if (!orderExists()) {
   <div class="container">
-    <a [routerLink]="ordersRoute" class="back-link">← Back to Orders</a>
+    <a [routerLink]="ordersRoute" class="back-link" data-testid="order-detail-back"
+      >← Back to Orders</a
+    >
     <app-empty-state
       icon="info"
       title="Order not found"

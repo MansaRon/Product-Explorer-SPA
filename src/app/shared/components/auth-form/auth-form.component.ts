@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthFormData, AuthMode } from '../../../core/models/auth';
 import {
@@ -7,13 +16,15 @@ import {
   hasFormError,
   passwordMatchValidator,
 } from '../../utils/validators.util';
+import { EyeIconComponent } from '../icons/eye-icon/eye-icon.component';
 
 @Component({
   selector: 'app-auth-form',
   templateUrl: './auth-form.component.html',
   styleUrls: ['./auth-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, EyeIconComponent],
+  encapsulation: ViewEncapsulation.Emulated,
 })
 export class AuthFormComponent {
   private readonly fb = inject(FormBuilder);
@@ -23,6 +34,9 @@ export class AuthFormComponent {
   readonly error = input<string | null>(null);
 
   readonly formSubmit = output<AuthFormData>();
+
+  protected readonly showPassword = signal(false);
+  protected readonly showConfirmPassword = signal(false);
 
   protected readonly form = this.fb.group(
     {

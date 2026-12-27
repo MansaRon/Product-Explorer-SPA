@@ -1,0 +1,87 @@
+@use '../../_admin-shared' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.page-description {
+  margin-top: 2px;
+}
+
+// ── Status badge ──────────────────────────────────────────────────────────────
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+
+  &--active {
+    background-color: var(--color-success-tint);
+    color: var(--color-success);
+  }
+
+  &--inactive {
+    background-color: var(--color-bg-tertiary, var(--color-bg-secondary));
+    color: var(--color-text-muted);
+  }
+}
+
+// ── Action cell ───────────────────────────────────────────────────────────────
+
+.action-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.btn-action {
+  padding: 3px var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &--edit {
+    border-color: var(--color-border);
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+
+  &--delete {
+    border-color: var(--color-danger);
+    background: transparent;
+    color: var(--color-danger);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-danger-tint);
+    }
+  }
+}
+
+// ── Misc ──────────────────────────────────────────────────────────────────────
+
+.text-muted {
+  color: var(--color-text-muted);
+  font-style: italic;
+}

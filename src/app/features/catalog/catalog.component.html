@@ -14,6 +14,7 @@
           id="search"
           type="search"
           class="filter-input"
+          data-testid="catalog-search"
           placeholder="Search products..."
           [value]="searchTerm()"
           (input)="onSearchChange($any($event.target).value)"
@@ -26,6 +27,7 @@
         <select
           id="category"
           class="filter-select"
+          data-testid="catalog-category-filter"
           [value]="selectedCategory()"
           (change)="onCategoryChange($any($event.target).value)"
           aria-label="Filter by category"
@@ -42,6 +44,7 @@
         <select
           id="sortBy"
           class="filter-select"
+          data-testid="catalog-sort-by"
           [value]="selectedSort()"
           (change)="onSortChange($any($event.target).value)"
           aria-label="Sort products by field"
@@ -57,6 +60,7 @@
         <select
           id="sortOrder"
           class="filter-select"
+          data-testid="catalog-sort-order"
           [value]="selectedOrder()"
           (change)="onOrderChange($any($event.target).value)"
           aria-label="Sort order"
@@ -70,6 +74,7 @@
     <button
       type="button"
       class="reset-button"
+      data-testid="catalog-reset-filters"
       (click)="resetFilters()"
       aria-label="Reset all filters"
     >
@@ -82,16 +87,12 @@
   }
 
   @if (error() && !loading()) {
-    <app-error-message 
-      [message]="error()!" 
-      [showRetry]="true"
-      (retry)="handleRetry()"
-    />
+    <app-error-message [message]="error()!" [showRetry]="true" (retry)="handleRetry()" />
   }
 
   @if (!loading() && !error()) {
     @if (products().length === 0) {
-      <app-empty-state 
+      <app-empty-state
         icon="search"
         title="No products found"
         description="Try adjusting your filters or search terms"
@@ -99,8 +100,14 @@
     } @else {
       <div class="results-header">
         <p class="results-count">
-          Showing {{ products().length }} 
-          {{ products().length === 1 ? 'product' : 'products' }}
+          @if (totalCount() > 0) {
+            Showing {{ currentPage() * pageSize() + 1 }}–{{
+              currentPage() * pageSize() + products().length
+            }}
+            of {{ totalCount() }} products
+          } @else {
+            Showing {{ products().length }} {{ products().length === 1 ? 'product' : 'products' }}
+          }
         </p>
       </div>
 
@@ -114,6 +121,50 @@
           />
         }
       </div>
+
+      @if (totalCount() > pageSize()) {
+        <div class="catalog-pagination">
+          <label class="catalog-pagination__size-label">
+            Per page:
+            <select
+              class="catalog-pagination__size-select"
+              data-testid="catalog-page-size"
+              [value]="pageSize()"
+              (change)="changePageSize(+$any($event.target).value)"
+              aria-label="Products per page"
+            >
+              @for (opt of [10, 20, 40]; track opt) {
+                <option [value]="opt">{{ opt }}</option>
+              }
+            </select>
+          </label>
+          <span class="catalog-pagination__info">
+            Page {{ currentPage() + 1 }} of {{ totalPages() }}
+          </span>
+          <div class="catalog-pagination__controls">
+            <button
+              type="button"
+              class="catalog-page-btn"
+              data-testid="catalog-prev-page"
+              [disabled]="currentPage() === 0"
+              (click)="goToPage(currentPage() - 1)"
+              aria-label="Previous page"
+            >
+              &#8249;
+            </button>
+            <button
+              type="button"
+              class="catalog-page-btn"
+              data-testid="catalog-next-page"
+              [disabled]="currentPage() >= totalPages() - 1"
+              (click)="goToPage(currentPage() + 1)"
+              aria-label="Next page"
+            >
+              &#8250;
+            </button>
+          </div>
+        </div>
+      }
     }
   }
 </div>

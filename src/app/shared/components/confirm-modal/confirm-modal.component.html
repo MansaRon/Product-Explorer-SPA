@@ -19,6 +19,7 @@
       <button
         type="button"
         class="modal__btn modal__btn--cancel"
+        data-testid="confirm-modal-cancel"
         (click)="onCancel()"
         (keydown)="onCancel()"
       >
@@ -26,6 +27,7 @@
       </button>
       <button
         type="button"
+        data-testid="confirm-modal-confirm"
         [class]="dangerous() ? 'modal__btn modal__btn--danger' : 'modal__btn modal__btn--confirm'"
         (click)="onConfirm()"
         (keyup)="onConfirm()"

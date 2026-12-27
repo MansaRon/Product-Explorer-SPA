@@ -36,6 +36,7 @@
                   <button
                     type="button"
                     class="quantity-btn"
+                    data-testid="cart-decrease-qty"
                     [disabled]="item.quantity <= 1"
                     (click)="decreaseQuantity(item.productId)"
                     aria-label="Decrease quantity"
@@ -46,6 +47,7 @@
                   <button
                     type="button"
                     class="quantity-btn"
+                    data-testid="cart-increase-qty"
                     [disabled]="item.product!.quantity <= 0"
                     (click)="increaseQuantity(item.productId)"
                     aria-label="Increase quantity"
@@ -67,7 +69,12 @@
               <div class="item-total">
                 {{ item.productPrice | currency: 'R' }}
               </div>
-              <button type="button" class="remove-button" (click)="removeFromCart(item.productId)">
+              <button
+                type="button"
+                class="remove-button"
+                data-testid="cart-remove-item"
+                (click)="removeFromCart(item.productId)"
+              >
                 <app-trash-icon [width]="20" [height]="20" color="currentColor" />
                 Remove
               </button>
@@ -97,15 +104,32 @@
         </div>
 
         <div class="summary-actions">
-          <button type="button" class="checkout-button" (click)="goToCheckout()">
+          <button
+            type="button"
+            class="checkout-button"
+            data-testid="cart-checkout"
+            (click)="goToCheckout()"
+          >
             Proceed to Checkout
           </button>
 
-          <button type="button" class="continue-button" (click)="continueShopping()">
+          <button
+            type="button"
+            class="continue-button"
+            data-testid="cart-continue-shopping"
+            (click)="continueShopping()"
+          >
             Continue Shopping
           </button>
 
-          <button type="button" class="clear-cart-button" (click)="clearCart()">Clear Cart</button>
+          <button
+            type="button"
+            class="clear-cart-button"
+            data-testid="cart-clear"
+            (click)="clearCart()"
+          >
+            Clear Cart
+          </button>
         </div>
 
         <p class="summary-note">💳 Secure checkout powered by our payment gateway</p>

@@ -5,14 +5,14 @@ export const environment = {
    * Point this at your local or staging backend.
    */
   apiBaseUrl: 'http://localhost:8080/api/v1',
- 
+
   /**
-   * When true, the mockBackendInterceptor intercepts requests and returns
-   * fake data instead of hitting the real backend.
-   * Set to false when you want to test against a live API locally.
+   * When true, MSW intercepts all API requests with realistic mock data so the
+   * UI can run without cloning or starting the backend.
+   * Run: npm run start:mock
    */
-  useMockBackend: true,
- 
+  mock: false,
+
   /**
    * Application name — useful for logging and display.
    */

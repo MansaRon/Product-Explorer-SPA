@@ -1,6 +1,12 @@
 <div class="checkout-container">
   <!-- Progress Bar -->
-  <div class="progress-bar" role="progressbar" [attr.aria-valuenow]="progressPercentage()" aria-valuemin="0" aria-valuemax="100">
+  <div
+    class="progress-bar"
+    role="progressbar"
+    [attr.aria-valuenow]="progressPercentage()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+  >
     <div class="progress-fill" [style.width.%]="progressPercentage()"></div>
   </div>
 
@@ -8,25 +14,31 @@
   <nav class="step-navigator" aria-label="Checkout steps">
     <ol class="steps-list">
       @for (step of steps(); track step.id) {
-        <li class="step-item" [class.step-item--active]="step.isActive" [class.step-item--completed]="step.isCompleted">
+        <li
+          class="step-item"
+          [class.step-item--active]="step.isActive"
+          [class.step-item--completed]="step.isCompleted"
+        >
           <button
             type="button"
             class="step-button"
+            [attr.data-testid]="'checkout-step-' + step.id"
             [disabled]="!step.isCompleted && !step.isActive"
             (click)="goToStep(step.id, step.route)"
             [attr.aria-current]="step.isActive ? 'step' : null"
-            [attr.aria-label]="step.label + ' step' + (step.isCompleted ? ', completed' : '')">
+            [attr.aria-label]="step.label + ' step' + (step.isCompleted ? ', completed' : '')"
+          >
             <span class="step-icon" aria-hidden="true">
               @if (step.isCompleted) {
-                <app-check-icon [width]="20" [height]="20"  color="currentColor" />
+                <app-check-icon [width]="20" [height]="20" color="currentColor" />
               } @else if (step.icon === 'truck') {
-                <app-truck-icon [width]="20" [height]="20"  color="currentColor" />
+                <app-truck-icon [width]="20" [height]="20" color="currentColor" />
               } @else if (step.icon === 'calendar') {
-                <app-calendar-icon [width]="20" [height]="20"  color="currentColor" />
+                <app-calendar-icon [width]="20" [height]="20" color="currentColor" />
               } @else if (step.icon === 'card') {
-                <app-credit-card-icon [width]="20" [height]="20"  color="currentColor" />
+                <app-credit-card-icon [width]="20" [height]="20" color="currentColor" />
               } @else {
-                <app-check-icon [width]="20" [height]="20"  color="currentColor" />
+                <app-check-icon [width]="20" [height]="20" color="currentColor" />
               }
             </span>
             <span class="step-label">{{ step.label }}</span>

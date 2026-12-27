@@ -3,7 +3,7 @@
     <div class="confirmation-container">
       <div class="confirmation-content">
         <div class="success-icon" role="img" aria-label="Order successful">
-          <app-check-circle-icon [width]="80" [height]="80"  color="currentColor" />
+          <app-check-circle-icon [width]="80" [height]="80" color="currentColor" />
         </div>
 
         <div class="confirmation-header">
@@ -114,11 +114,21 @@
         </div>
 
         <div class="confirmation-actions">
-          <button type="button" class="button button--primary" (click)="continueShopping.emit()">
+          <button
+            type="button"
+            class="button button--primary"
+            data-testid="confirmation-continue-shopping"
+            (click)="continueShopping.emit()"
+          >
             Continue Shopping
           </button>
 
-          <button type="button" class="button button--secondary" (click)="viewOrders.emit()">
+          <button
+            type="button"
+            class="button button--secondary"
+            data-testid="confirmation-view-orders"
+            (click)="viewOrders.emit()"
+          >
             View Orders
           </button>
         </div>

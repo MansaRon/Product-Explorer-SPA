@@ -4,8 +4,7 @@
       <h1 class="auth-title">Verify your number</h1>
       <p class="auth-subtitle">
         We sent a 6-digit code to
-        <strong>{{ phone }}</strong
-        >. Enter it below to activate your account.
+        <strong>{{ phone }}</strong>. Enter it below to activate your account.
       </p>
     </div>
 
@@ -23,6 +22,7 @@
           id="otp"
           formControlName="otp"
           class="form-input otp-input"
+          data-testid="otp-input"
           [class.form-input--error]="hasError('otp')"
           [attr.aria-invalid]="hasError('otp')"
           [attr.aria-describedby]="hasError('otp') ? 'otp-error' : null"
@@ -41,6 +41,7 @@
       <button
         type="submit"
         class="submit-button"
+        data-testid="otp-submit"
         [disabled]="loading()"
         [attr.aria-busy]="loading()"
       >
@@ -54,9 +55,11 @@
     <div class="auth-footer">
       <p class="auth-redirect">
         Didn't receive a code?
-        <a routerLink="/register" class="auth-link auth-link--bold">Register again</a>
+        <a routerLink="/register" class="auth-link auth-link--bold" data-testid="otp-register-again"
+          >Register again</a
+        >
       </p>
-      <a routerLink="/login" class="auth-link">Back to Sign In</a>
+      <a routerLink="/login" class="auth-link" data-testid="otp-back-to-login">Back to Sign In</a>
     </div>
   </div>
 </div>

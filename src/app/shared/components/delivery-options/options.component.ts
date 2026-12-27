@@ -1,5 +1,14 @@
 import { CurrencyPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  ViewEncapsulation,
+} from '@angular/core';
 import { DeliveryOption } from '../../../core/models/checkout';
 import { LookupService } from '../../../core/services/lookup/lookup.service';
 
@@ -9,6 +18,7 @@ import { LookupService } from '../../../core/services/lookup/lookup.service';
   styleUrls: ['./options.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CurrencyPipe],
+  encapsulation: ViewEncapsulation.Emulated,
 })
 export class OptionsComponent {
   initialData = input<DeliveryOption | undefined>();
@@ -17,19 +27,11 @@ export class OptionsComponent {
   optionSelected = output<DeliveryOption>();
   formValidity = output<boolean>();
 
-  protected selectedOption: DeliveryOption | undefined;
+  protected readonly selectedOption = linkedSignal(() => this.initialData());
   protected readonly deliveryOptions = inject(LookupService).deliveryOptions;
 
   constructor() {
-    effect(() => {
-      const data = this.initialData();
-      if (data) {
-        this.selectedOption = data;
-        this.formValidity.emit(true);
-      } else {
-        this.formValidity.emit(false);
-      }
-    });
+    effect(() => this.formValidity.emit(!!this.selectedOption()));
 
     effect(() => {
       const trigger = this.submitTrigger();
@@ -40,18 +42,16 @@ export class OptionsComponent {
   }
 
   protected selectOption(option: DeliveryOption): void {
-    this.selectedOption = option;
-    this.formValidity.emit(true);
+    this.selectedOption.set(option);
     this.optionSelected.emit(option);
   }
 
   protected isSelected(optionId: string): boolean {
-    return this.selectedOption?.id === optionId;
+    return this.selectedOption()?.id === optionId;
   }
 
   private onSubmit(): void {
-    if (this.selectedOption) {
-      this.optionSelected.emit(this.selectedOption);
-    }
+    const option = this.selectedOption();
+    if (option) this.optionSelected.emit(option);
   }
 }

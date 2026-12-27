@@ -22,6 +22,13 @@ export const SILENT_REQUEST = new HttpContextToken<boolean>(() => false);
 export function silentRequest(): HttpContext {
   return new HttpContext().set(SILENT_REQUEST, true);
 }
+
+/** Set on requests where a 403 should NOT redirect to /forbidden (component handles the error). */
+export const SKIP_FORBIDDEN_REDIRECT = new HttpContextToken<boolean>(() => false);
+
+export function skipForbiddenRedirect(): HttpContext {
+  return new HttpContext().set(SKIP_FORBIDDEN_REDIRECT, true);
+}
 import { Router } from '@angular/router';
 import { NotificationService } from '../../notification/notification.service';
 import { AuthService } from '../../auth/auth.service';
@@ -74,9 +81,12 @@ export const errorInterceptor: HttpInterceptorFn = (
             break;
 
           case 403:
-            notifications.error('You do not have permission to perform this action.');
-            // TODO - Consider redirecting to a dedicated "Forbidden" page instead of the login page
-            router.navigate(['/forbidden']);
+            notifications.error(
+              appError.message || 'You do not have permission to perform this action.'
+            );
+            if (!req.context.get(SKIP_FORBIDDEN_REDIRECT)) {
+              router.navigate(['/forbidden']);
+            }
             break;
 
           case 404:
@@ -90,6 +100,10 @@ export const errorInterceptor: HttpInterceptorFn = (
 
           case 409:
             notifications.error(appError.message || 'A conflict occurred. Please try again.');
+            break;
+
+          case 413:
+            notifications.error('Upload too large. Please reduce the file size and try again.');
             break;
 
           case 422:
@@ -124,6 +138,8 @@ function normalise(error: HttpErrorResponse): AppError {
       message = error.error;
     } else if (error.error.message) {
       message = error.error.message;
+    } else if (error.error.detail) {
+      message = error.error.detail;
     } else if (error.error.error) {
       message = error.error.error;
     }

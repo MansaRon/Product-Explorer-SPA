@@ -15,6 +15,7 @@
         id="name"
         formControlName="name"
         class="form-input"
+        data-testid="auth-form-name"
         [class.form-input--error]="hasError('name')"
         [attr.aria-invalid]="hasError('name')"
         [attr.aria-describedby]="hasError('name') ? 'name-error' : null"
@@ -38,6 +39,7 @@
       id="email"
       formControlName="email"
       class="form-input"
+      data-testid="auth-form-email"
       [class.form-input--error]="hasError('email')"
       [attr.aria-invalid]="hasError('email')"
       [attr.aria-describedby]="hasError('email') ? 'email-error' : null"
@@ -61,6 +63,7 @@
         id="phone"
         formControlName="phone"
         class="form-input"
+        data-testid="auth-form-phone"
         [class.form-input--error]="hasError('phone')"
         [attr.aria-invalid]="hasError('phone')"
         [attr.aria-describedby]="hasError('phone') ? 'phone-error' : null"
@@ -80,16 +83,33 @@
       <label for="password" class="form-label">
         Password <span class="required" aria-label="required">*</span>
       </label>
-      <input
-        type="password"
-        id="password"
-        formControlName="password"
-        class="form-input"
-        [class.form-input--error]="hasError('password')"
-        [attr.aria-invalid]="hasError('password')"
-        [attr.aria-describedby]="hasError('password') ? 'password-error' : null"
-        autocomplete="current-password"
-      />
+      <div class="input-wrapper">
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          id="password"
+          formControlName="password"
+          class="form-input"
+          data-testid="auth-form-password"
+          [class.form-input--error]="hasError('password')"
+          [attr.aria-invalid]="hasError('password')"
+          [attr.aria-describedby]="hasError('password') ? 'password-error' : null"
+          autocomplete="current-password"
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          data-testid="auth-form-password-toggle"
+          (click)="showPassword.set(!showPassword())"
+          [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+        >
+          <app-eye-icon
+            [width]="18"
+            [height]="18"
+            color="currentColor"
+            [visible]="showPassword()"
+          />
+        </button>
+      </div>
       @if (hasError('password')) {
         <span id="password-error" class="error-message" role="alert">{{
           getErrorMessage('password')
@@ -103,16 +123,33 @@
       <label for="confirmPassword" class="form-label">
         Confirm Password <span class="required" aria-label="required">*</span>
       </label>
-      <input
-        type="password"
-        id="confirmPassword"
-        formControlName="confirmPassword"
-        class="form-input"
-        [class.form-input--error]="hasError('confirmPassword') || hasPasswordMismatch"
-        [attr.aria-invalid]="hasError('confirmPassword') || hasPasswordMismatch"
-        [attr.aria-describedby]="'confirmPassword-error'"
-        autocomplete="new-password"
-      />
+      <div class="input-wrapper">
+        <input
+          [type]="showConfirmPassword() ? 'text' : 'password'"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          class="form-input"
+          data-testid="auth-form-confirm-password"
+          [class.form-input--error]="hasError('confirmPassword') || hasPasswordMismatch"
+          [attr.aria-invalid]="hasError('confirmPassword') || hasPasswordMismatch"
+          [attr.aria-describedby]="'confirmPassword-error'"
+          autocomplete="new-password"
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          data-testid="auth-form-confirm-password-toggle"
+          (click)="showConfirmPassword.set(!showConfirmPassword())"
+          [attr.aria-label]="showConfirmPassword() ? 'Hide password' : 'Show password'"
+        >
+          <app-eye-icon
+            [width]="18"
+            [height]="18"
+            color="currentColor"
+            [visible]="showConfirmPassword()"
+          />
+        </button>
+      </div>
       @if (hasError('confirmPassword')) {
         <span id="confirmPassword-error" class="error-message" role="alert">{{
           getErrorMessage('confirmPassword')
@@ -125,7 +162,13 @@
     </div>
   }
 
-  <button type="submit" class="submit-button" [disabled]="loading()" [attr.aria-busy]="loading()">
+  <button
+    type="submit"
+    class="submit-button"
+    data-testid="auth-form-submit"
+    [disabled]="loading()"
+    [attr.aria-busy]="loading()"
+  >
     @if (loading()) {
       <span class="spinner" aria-hidden="true"></span>
     }

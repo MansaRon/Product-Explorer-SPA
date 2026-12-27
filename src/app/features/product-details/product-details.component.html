@@ -2,11 +2,24 @@
   @if (notFound()) {
     <div class="not-found">
       <app-error-message message="Product not found" [showRetry]="false" />
-      <button type="button" class="back-button" (click)="goBack()">Back to Catalog</button>
+      <button
+        type="button"
+        class="back-button"
+        data-testid="product-detail-back-404"
+        (click)="goBack()"
+      >
+        Back to Catalog
+      </button>
     </div>
   } @else {
     <div class="product-detail">
-      <button type="button" class="back-link" (click)="goBack()" aria-label="Back to catalog">
+      <button
+        type="button"
+        class="back-link"
+        data-testid="product-detail-back"
+        (click)="goBack()"
+        aria-label="Back to catalog"
+      >
         <app-arrow-left-icon [width]="20" [height]="20" color="currentColor" />
         Back to Catalog
       </button>
@@ -19,6 +32,7 @@
               <button
                 type="button"
                 class="image-nav image-nav--prev"
+                data-testid="product-detail-prev-image"
                 (click)="prevImage()"
                 aria-label="Previous image"
               >
@@ -27,6 +41,7 @@
               <button
                 type="button"
                 class="image-nav image-nav--next"
+                data-testid="product-detail-next-image"
                 (click)="nextImage()"
                 aria-label="Next image"
               >
@@ -37,6 +52,7 @@
                   <button
                     type="button"
                     class="image-dot"
+                    [attr.data-testid]="'product-detail-image-dot-' + $index"
                     [class.image-dot--active]="selectedImageIndex() === $index"
                     (click)="selectImage($index)"
                     [attr.aria-label]="'View image ' + ($index + 1)"
@@ -51,6 +67,7 @@
                 <button
                   type="button"
                   class="thumbnail"
+                  [attr.data-testid]="'product-detail-thumbnail-' + $index"
                   [class.thumbnail--active]="selectedImageIndex() === $index"
                   (click)="selectImage($index)"
                   [attr.aria-label]="'View image ' + ($index + 1)"
@@ -78,6 +95,7 @@
               <button
                 type="button"
                 class="favorite-button"
+                data-testid="product-detail-favorite"
                 [class.favorite-button--active]="isFavorite()"
                 (click)="toggleFavorite()"
                 [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'"
@@ -95,6 +113,7 @@
               <button
                 type="button"
                 class="cart-button"
+                data-testid="product-detail-add-to-cart"
                 [class.cart-button--active]="isInCart()"
                 [disabled]="product()!.quantity === 0"
                 (click)="toggleCart()"
@@ -208,6 +227,60 @@
             </p>
           </div>
         }
+
+        <div class="review-form-section">
+          @if (!isLoggedIn()) {
+            <p class="review-login-prompt">
+              <button type="button" class="review-login-link" (click)="goToLogin()">Sign in</button>
+              to leave a review.
+            </p>
+          } @else if (hasAlreadyReviewed()) {
+            <p class="review-already-submitted">You've already reviewed this product.</p>
+          } @else {
+            <section class="review-form" aria-labelledby="review-form-heading">
+              <h3 id="review-form-heading" class="review-form-title">Write a Review</h3>
+              <div class="star-picker" role="group" aria-label="Rating">
+                @for (star of starRange; track star) {
+                  <button
+                    type="button"
+                    class="star-btn"
+                    [class.star-btn--active]="star <= (hoverRating() || selectedRating())"
+                    [attr.aria-label]="star + ' star' + (star > 1 ? 's' : '')"
+                    [attr.aria-pressed]="star === selectedRating()"
+                    (click)="selectRating(star)"
+                    (mouseenter)="setHoverRating(star)"
+                    (mouseleave)="clearHoverRating()"
+                  >
+                    <app-star-icon [width]="28" [height]="28" color="currentColor" />
+                  </button>
+                }
+                @if (selectedRating() > 0) {
+                  <span class="star-picker-value">{{ selectedRating() }}.0</span>
+                }
+              </div>
+              <textarea
+                class="review-textarea"
+                placeholder="Share your experience with this product... (optional)"
+                [value]="reviewComment()"
+                (input)="updateComment($event)"
+                rows="4"
+                maxlength="500"
+                aria-label="Review comment"
+              ></textarea>
+              <div class="review-form-footer">
+                <span class="review-char-count">{{ reviewComment().length }}/500</span>
+                <button
+                  type="button"
+                  class="review-submit-btn"
+                  [disabled]="selectedRating() === 0 || isSubmittingReview()"
+                  (click)="submitReview()"
+                >
+                  {{ isSubmittingReview() ? 'Submitting...' : 'Submit Review' }}
+                </button>
+              </div>
+            </section>
+          }
+        </div>
       </div>
     </div>
   }

@@ -1,20 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './shared/components/header/header.component';
-import { NavItem } from './core/models/navigation';
+import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent],
+  imports: [RouterOutlet, NotificationsComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.Emulated,
 })
-export class AppComponent {
-  readonly navItems: NavItem[] = [
-    { label: 'Catalog', link: '/catalog' },
-    { label: 'Favorites', link: '/favorites' },
-    { label: 'Orders', link: '/orders', requiresAuth: true },
-    { label: 'Admin', link: '/admin', requiresAdmin: true },
-  ];
-}
+export class AppComponent {}
