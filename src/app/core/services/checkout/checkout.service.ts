@@ -287,11 +287,7 @@ export class CheckoutService {
       .pipe(
         switchMap(() => this.http.post<OrderApiResponse>(`/checkout/${checkoutId}/confirm`, null)),
         tap((response) => {
-          try {
-            sessionStorage.removeItem(CheckoutService.SESSION_KEY);
-          } catch {
-            /* unavailable */
-          }
+          this.resetCheckout();
           callbacks.onSuccess(response.data);
         }),
         takeUntilDestroyed(this.destroyRef),
