@@ -22,6 +22,13 @@ export const SILENT_REQUEST = new HttpContextToken<boolean>(() => false);
 export function silentRequest(): HttpContext {
   return new HttpContext().set(SILENT_REQUEST, true);
 }
+
+/** Set on requests where a 403 should NOT redirect to /forbidden (component handles the error). */
+export const SKIP_FORBIDDEN_REDIRECT = new HttpContextToken<boolean>(() => false);
+
+export function skipForbiddenRedirect(): HttpContext {
+  return new HttpContext().set(SKIP_FORBIDDEN_REDIRECT, true);
+}
 import { Router } from '@angular/router';
 import { NotificationService } from '../../notification/notification.service';
 import { AuthService } from '../../auth/auth.service';
@@ -74,9 +81,12 @@ export const errorInterceptor: HttpInterceptorFn = (
             break;
 
           case 403:
-            notifications.error('You do not have permission to perform this action.');
-            // TODO - Consider redirecting to a dedicated "Forbidden" page instead of the login page
-            router.navigate(['/forbidden']);
+            notifications.error(
+              appError.message || 'You do not have permission to perform this action.'
+            );
+            if (!req.context.get(SKIP_FORBIDDEN_REDIRECT)) {
+              router.navigate(['/forbidden']);
+            }
             break;
 
           case 404:

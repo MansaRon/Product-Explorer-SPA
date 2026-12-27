@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
 import { Product, RatingDTO, Review } from '../../models/product';
+import { skipForbiddenRedirect } from '../interceptor/error/error.interceptor';
 import { FilterParams, SortField, SortOrder } from '../../models/filter-params';
 import { initialFilterParams } from '../../const/filter-params';
 import { ApiResponse, PagedData } from '../../models/api-response';
@@ -90,9 +91,11 @@ export class ProductService {
       .pipe(map((response) => this.normalise(response.data)));
   }
 
-  submitReview(productId: string, userId: string, body: RatingDTO): Observable<Review> {
+  submitReview(productId: string, body: RatingDTO): Observable<Review> {
     return this.httpClient
-      .post<ApiResponse<Review>>(`/products/${productId}/reviews/${userId}`, body)
+      .post<ApiResponse<Review>>(`/products/${productId}/reviews`, body, {
+        context: skipForbiddenRedirect(),
+      })
       .pipe(map((r) => r.data));
   }
 

@@ -167,7 +167,7 @@ export class ProductDetailsComponent {
 
     this.isSubmittingReview.set(true);
     this.productService
-      .submitReview(product.id, user.id, {
+      .submitReview(product.id, {
         userName: user.name,
         rating,
         comment: this.reviewComment() || undefined,
@@ -182,7 +182,7 @@ export class ProductDetailsComponent {
           this.reviewComment.set('');
         },
         error: (err) => {
-          const msg = err?.error?.message ?? 'Failed to submit review. Please try again.';
+          const msg = err?.message ?? 'Failed to submit review. Please try again.';
           this.notifications.error(msg);
           this.isSubmittingReview.set(false);
         },
