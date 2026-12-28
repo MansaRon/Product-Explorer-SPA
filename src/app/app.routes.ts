@@ -23,22 +23,8 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       {
-        path: AppRoutes.LOGIN,
+        path: '',
         loadChildren: () => import('./features/auth/auth.routing').then((a) => a.AUTH),
-      },
-      {
-        path: AppRoutes.REGISTER,
-        loadComponent: () =>
-          import('./features/auth/register/register-page.component').then(
-            (m) => m.RegisterPageComponent
-          ),
-      },
-      {
-        path: AppRoutes.OTP_CONFIRMATION,
-        loadComponent: () =>
-          import('./features/auth/otp-confirmation/otp-confirmation-page.component').then(
-            (m) => m.OtpConfirmationPageComponent
-          ),
       },
       {
         path: AppRoutes.CATALOG,

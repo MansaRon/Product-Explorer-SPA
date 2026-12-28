@@ -11,6 +11,7 @@ import {
   removeFromStorage,
   saveToStorage,
 } from '../../../shared/utils/storage.util';
+import { AppRoutes } from '../../../shared/enums/app-routes-enum';
 
 @Injectable({
   providedIn: 'root',
@@ -57,6 +58,12 @@ export class AuthService {
       .pipe(map(() => void 0));
   }
 
+  updatePassword(email: string, currentPassword: string, newPassword: string): Observable<void> {
+    return this.http
+      .post<ApiResponse<unknown>>('/auth/update-password', { email, currentPassword, newPassword })
+      .pipe(map(() => void 0));
+  }
+
   confirmOtp(phone: string, otp: string): Observable<void> {
     return this.http
       .post<ApiResponse<unknown>>(
@@ -79,7 +86,7 @@ export class AuthService {
 
   logoutAndRedirect(): void {
     this.logout();
-    this.router.navigate(['/login']);
+    this.router.navigate([`/${AppRoutes.LOGIN}`]);
   }
 
   // Kept for dev purposes — lets the header toggle admin mode before real role auth is fully wired.
