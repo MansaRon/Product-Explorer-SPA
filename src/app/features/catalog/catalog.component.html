@@ -92,11 +92,19 @@
 
   @if (!loading() && !error()) {
     @if (products().length === 0) {
-      <app-empty-state
-        icon="search"
-        title="No products found"
-        description="Try adjusting your filters or search terms"
-      />
+      @if (searchTerm() || selectedCategory()) {
+        <app-empty-state
+          icon="search"
+          title="No products found"
+          description="Try adjusting your filters or search terms"
+        />
+      } @else {
+        <app-empty-state
+          icon="box"
+          title="No products available"
+          description="Check back soon — products will appear here once added."
+        />
+      }
     } @else {
       <div class="results-header">
         <p class="results-count">
