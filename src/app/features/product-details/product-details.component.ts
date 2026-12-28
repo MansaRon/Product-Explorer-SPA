@@ -196,7 +196,7 @@ export class ProductDetailsComponent {
   }
 
   protected goToLogin(): void {
-    this.router.navigate(['/auth/login']);
+    this.router.navigate(['/login']);
   }
 
   protected toggleFavorite(): void {
