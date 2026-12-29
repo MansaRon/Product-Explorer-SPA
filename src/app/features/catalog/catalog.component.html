@@ -72,6 +72,7 @@
     </div>
 
     <button
+      id="catalog-reset-filters-btn"
       type="button"
       class="reset-button"
       data-testid="catalog-reset-filters"
@@ -131,10 +132,11 @@
       </div>
 
       @if (totalCount() > pageSize()) {
-        <div class="catalog-pagination">
-          <label class="catalog-pagination__size-label">
+        <nav class="catalog-pagination" aria-label="Product pagination">
+          <label class="catalog-pagination__size-label" for="catalog-page-size-select">
             Per page:
             <select
+              id="catalog-page-size-select"
               class="catalog-pagination__size-select"
               data-testid="catalog-page-size"
               [value]="pageSize()"
@@ -146,13 +148,12 @@
               }
             </select>
           </label>
-          <span class="catalog-pagination__info">
-            Page {{ currentPage() + 1 }} of {{ totalPages() }}
-          </span>
-          <div class="catalog-pagination__controls">
+
+          <div class="catalog-pagination__pages">
             <button
+              id="catalog-prev-page-btn"
               type="button"
-              class="catalog-page-btn"
+              class="catalog-page-btn catalog-page-btn--nav"
               data-testid="catalog-prev-page"
               [disabled]="currentPage() === 0"
               (click)="goToPage(currentPage() - 1)"
@@ -160,9 +161,29 @@
             >
               &#8249;
             </button>
+
+            @for (page of visiblePages(); track $index) {
+              @if (page === null) {
+                <span class="catalog-page-ellipsis" aria-hidden="true">…</span>
+              } @else {
+                <button
+                  [id]="'catalog-page-btn-' + (page + 1)"
+                  type="button"
+                  class="catalog-page-btn"
+                  [class.catalog-page-btn--active]="page === currentPage()"
+                  (click)="goToPage(page)"
+                  [attr.aria-label]="'Go to page ' + (page + 1)"
+                  [attr.aria-current]="page === currentPage() ? 'page' : null"
+                >
+                  {{ page + 1 }}
+                </button>
+              }
+            }
+
             <button
+              id="catalog-next-page-btn"
               type="button"
-              class="catalog-page-btn"
+              class="catalog-page-btn catalog-page-btn--nav"
               data-testid="catalog-next-page"
               [disabled]="currentPage() >= totalPages() - 1"
               (click)="goToPage(currentPage() + 1)"
@@ -171,7 +192,11 @@
               &#8250;
             </button>
           </div>
-        </div>
+
+          <span class="catalog-pagination__info" aria-live="polite" aria-atomic="true">
+            Page {{ currentPage() + 1 }} of {{ totalPages() }}
+          </span>
+        </nav>
       }
     }
   }

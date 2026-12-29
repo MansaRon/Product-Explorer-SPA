@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   linkedSignal,
   ViewEncapsulation,
@@ -98,6 +99,27 @@ export class CatalogComponent {
     };
     this.location.replaceState(tree.toString());
   }
+
+  protected readonly visiblePages = computed<(number | null)[]>(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i);
+    }
+
+    const delta = 2;
+    const rangeStart = Math.max(1, current - delta);
+    const rangeEnd = Math.min(total - 2, current + delta);
+
+    const pages: (number | null)[] = [0];
+    if (rangeStart > 1) pages.push(null);
+    for (let i = rangeStart; i <= rangeEnd; i++) pages.push(i);
+    if (rangeEnd < total - 2) pages.push(null);
+    pages.push(total - 1);
+
+    return pages;
+  });
 
   protected handleRetry(): void {
     this.productService.retryLoad();

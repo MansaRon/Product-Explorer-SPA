@@ -20,6 +20,7 @@
 * Add smooth page transitions
 * Create an interactive page for the payment options (CREDIT/EFT)
 * Add contract testing for the UI
+* Virtual Scrolling
 
 <!-- SMART has the container name -->
 <!-- DUMB have the form, options, methods and summary name to them -->
