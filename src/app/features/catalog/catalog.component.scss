@@ -221,13 +221,13 @@
   &--active {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
-    color: #fff;
+    color: var(--color-bg);
     font-weight: 600;
 
     &:hover {
       background-color: var(--color-primary-dark);
       border-color: var(--color-primary-dark);
-      color: #fff;
+      color: var(--color-bg);
     }
   }
 

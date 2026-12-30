@@ -570,7 +570,7 @@
 
   &--primary {
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-bg);
 
     &:hover:not(:disabled) {
       background-color: var(--color-primary-dark);
@@ -579,7 +579,7 @@
 
   &--danger {
     background-color: var(--color-danger);
-    color: var(--color-white);
+    color: var(--color-bg);
 
     &:hover:not(:disabled) {
       opacity: 0.85;

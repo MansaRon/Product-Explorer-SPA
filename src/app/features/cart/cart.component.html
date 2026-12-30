@@ -44,7 +44,9 @@
                   >
                     −
                   </button>
-                  <span class="quantity-value">{{ item.quantity }}</span>
+                  <span class="quantity-value" aria-live="polite" aria-atomic="true">{{
+                    item.quantity
+                  }}</span>
                   <button
                     [id]="'cart-increase-qty-btn-' + item.productId"
                     type="button"

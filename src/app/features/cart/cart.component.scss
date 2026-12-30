@@ -189,7 +189,7 @@
 
   &:hover {
     background-color: var(--color-danger);
-    color: white;
+    color: var(--color-bg);
   }
 
   &:focus-visible {
@@ -270,7 +270,7 @@
   width: 100%;
   padding: var(--spacing-md) var(--spacing-lg);
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-bg);
   border-radius: var(--radius-md);
   font-size: var(--font-size-lg);
   font-weight: 600;
@@ -301,7 +301,7 @@
 
   &:hover {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-bg);
   }
 
   &:focus-visible {
@@ -325,7 +325,7 @@
 
   &:hover {
     background-color: var(--color-danger);
-    color: white;
+    color: var(--color-bg);
   }
 
   &:focus-visible {

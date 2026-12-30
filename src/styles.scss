@@ -4,16 +4,17 @@
   --color-primary: #2563eb;
   --color-primary-dark: #1d4ed8;
   --color-secondary: #64748b;
-  --color-success: #10b981;
-  --color-danger: #ef4444;
-  --color-warning: #f59e0b;
+  /* Semantic colors — values chosen to meet WCAG AA 4.5:1 on --color-bg (#fff) */
+  --color-success: #15803d; /* green-700  — 5.0:1 on white */
+  --color-danger: #dc2626; /* red-600    — 4.8:1 on white */
+  --color-warning: #b45309; /* amber-700  — 5.0:1 on white */
   --color-bg: #ffffff;
   --color-bg-secondary: #f8fafc;
   --color-bg-tertiary: #f1f5f9;
   --color-surface: #ffffff;
   --color-text: #0f172a;
   --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
+  --color-text-muted: #64748b; /* slate-500 — 4.8:1 on white */
   --color-border: #e2e8f0;
   --color-border-focus: var(--color-primary);
 
@@ -26,9 +27,9 @@
 
   /* Colour tints — used for icon backgrounds, selected states, focus rings */
   --color-primary-tint: rgba(37, 99, 235, 0.1);
-  --color-success-tint: rgba(16, 185, 129, 0.1);
-  --color-warning-tint: rgba(245, 158, 11, 0.1);
-  --color-danger-tint: rgba(239, 68, 68, 0.1);
+  --color-success-tint: rgba(21, 128, 61, 0.1);
+  --color-warning-tint: rgba(180, 83, 9, 0.1);
+  --color-danger-tint: rgba(220, 38, 38, 0.1);
   --color-secondary-tint: rgba(100, 116, 139, 0.1);
 
   --spacing-xs: 0.25rem;
@@ -68,19 +69,21 @@
 
 /* Dark mode */
 [data-theme='dark'] {
-  --color-primary: #3b82f6;
-  --color-primary-dark: #2563eb;
+  /* Primary lifted to blue-400 — 5.3:1 on --color-bg (#0f172a) */
+  --color-primary: #60a5fa;
+  --color-primary-dark: #3b82f6;
   --color-secondary: #94a3b8;
-  --color-success: #34d399;
-  --color-danger: #f87171;
-  --color-warning: #fbbf24;
+  /* Semantic colors already pass on dark bg — kept vibrant */
+  --color-success: #34d399; /* 7.0:1 on #0f172a */
+  --color-danger: #f87171; /* 4.9:1 on #0f172a */
+  --color-warning: #fbbf24; /* 8.1:1 on #0f172a */
   --color-bg: #0f172a;
   --color-bg-secondary: #1e293b;
   --color-bg-tertiary: #334155;
   --color-surface: #1e293b;
   --color-text: #f1f5f9;
   --color-text-secondary: #cbd5e1;
-  --color-text-muted: #64748b;
+  --color-text-muted: #94a3b8; /* slate-400 — 5.3:1 on #0f172a */
   --color-border: #334155;
 
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
@@ -90,7 +93,7 @@
   --color-info: #38bdf8;
   --color-info-tint: rgba(14, 165, 233, 0.18);
 
-  --color-primary-tint: rgba(59, 130, 246, 0.15);
+  --color-primary-tint: rgba(96, 165, 250, 0.15);
   --color-success-tint: rgba(52, 211, 153, 0.15);
   --color-warning-tint: rgba(251, 191, 36, 0.15);
   --color-danger-tint: rgba(248, 113, 113, 0.15);

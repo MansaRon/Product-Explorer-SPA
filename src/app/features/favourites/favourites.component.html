@@ -36,16 +36,15 @@
       title="No favorites yet"
       description="Start adding products to your favorites by clicking the heart icon on any product"
     >
-      <a
-        id="favourites-browse-catalog-link"
-        (click)="back()"
-        (keydown.enter)="back()"
+      <button
+        id="favourites-browse-catalog-btn"
+        type="button"
         class="browse-link"
         data-testid="favourites-browse-catalog"
-        tabindex="0"
+        (click)="back()"
       >
         Browse Catalog
-      </a>
+      </button>
     </app-empty-state>
   } @else {
     <div class="favorites-grid">

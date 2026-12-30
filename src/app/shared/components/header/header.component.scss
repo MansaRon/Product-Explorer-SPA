@@ -172,12 +172,12 @@
   &--avatar {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
-    color: white;
+    color: var(--color-bg);
 
     &:hover {
       background-color: var(--color-primary-dark);
       border-color: var(--color-primary-dark);
-      color: white;
+      color: var(--color-bg);
     }
   }
 }
@@ -318,7 +318,7 @@
   height: 18px;
   padding: 0 4px;
   background-color: var(--color-danger);
-  color: white;
+  color: var(--color-bg);
   font-size: 11px;
   font-weight: 700;
   line-height: 18px;
