@@ -5,6 +5,7 @@
       <p class="page-description">Manage and monitor all platform orders</p>
     </div>
     <button
+      id="admin-orders-delete-stale-btn"
       type="button"
       class="btn-stale"
       data-testid="admin-orders-delete-stale"
@@ -32,6 +33,7 @@
       ariaLabel="Search orders"
     />
     <select
+      id="admin-orders-status-filter-select"
       class="status-select"
       data-testid="admin-orders-status-filter"
       [value]="list.statusFilter()"
@@ -72,6 +74,7 @@
 
       <ng-template appTableCell="actions" let-row>
         <a
+          [id]="'admin-orders-view-link-' + asOrder(row).id"
           [routerLink]="['/admin/orders', asOrder(row).id]"
           class="view-btn"
           data-testid="admin-orders-view"

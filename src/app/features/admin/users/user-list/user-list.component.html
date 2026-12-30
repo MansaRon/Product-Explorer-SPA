@@ -23,6 +23,7 @@
       ariaLabel="Search users"
     />
     <select
+      id="admin-users-status-filter-select"
       class="status-select"
       data-testid="admin-users-status-filter"
       [value]="list.statusFilter()"
@@ -73,6 +74,7 @@
       <ng-template appTableCell="actions" let-row>
         <div class="action-cell">
           <a
+            [id]="'admin-users-view-link-' + list.asUser(row).id"
             [routerLink]="['/admin/users', list.asUser(row).id]"
             class="view-btn"
             data-testid="admin-users-view"
@@ -80,6 +82,7 @@
           >
           @if (list.asUser(row).status === 'SUSPENDED') {
             <button
+              [id]="'admin-users-reinstate-btn-' + list.asUser(row).id"
               type="button"
               class="btn-action btn-action--reinstate"
               data-testid="admin-users-reinstate"
@@ -89,6 +92,7 @@
             </button>
           } @else {
             <button
+              [id]="'admin-users-suspend-btn-' + list.asUser(row).id"
               type="button"
               class="btn-action btn-action--suspend"
               data-testid="admin-users-suspend"

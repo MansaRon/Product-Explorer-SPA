@@ -5,7 +5,7 @@ import {
   OnInit,
   ViewEncapsulation,
 } from '@angular/core';
-import { CurrencyPipe, NgClass } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AdminProductListService } from '../../../../core/services/admin/admin-product-list.service';
@@ -25,7 +25,6 @@ import { StarRatingPipe } from '../../../../shared/pipes/star-rating.pipe';
   providers: [AdminProductListService],
   imports: [
     CurrencyPipe,
-    NgClass,
     ReactiveFormsModule,
     RouterLink,
     DataTableComponent,

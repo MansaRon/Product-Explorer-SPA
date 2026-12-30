@@ -5,6 +5,7 @@
       <p class="page-description">Manage product categories</p>
     </div>
     <button
+      id="admin-categories-add-btn"
       type="button"
       class="btn-primary"
       data-testid="admin-categories-add"
@@ -31,6 +32,7 @@
           {{ list.isEditing() ? 'Edit Category' : 'New Category' }}
         </h2>
         <button
+          id="admin-categories-close-form-btn"
           type="button"
           class="form-panel__close"
           data-testid="admin-categories-close-form"
@@ -107,6 +109,7 @@
 
         <div class="form-actions">
           <button
+            id="admin-categories-cancel-btn"
             type="button"
             class="btn-secondary"
             data-testid="admin-categories-form-cancel"
@@ -115,6 +118,7 @@
             Cancel
           </button>
           <button
+            id="admin-categories-submit-btn"
             type="submit"
             class="btn-primary"
             data-testid="admin-categories-form-submit"
@@ -152,6 +156,7 @@
       <ng-template appTableCell="actions" let-row>
         <div class="action-cell">
           <button
+            [id]="'admin-categories-edit-btn-' + list.asCategory(row).code"
             type="button"
             class="btn-action btn-action--edit"
             data-testid="admin-categories-edit"
@@ -160,6 +165,7 @@
             Edit
           </button>
           <button
+            [id]="'admin-categories-toggle-btn-' + list.asCategory(row).code"
             type="button"
             class="btn-action"
             data-testid="admin-categories-toggle-active"

@@ -4,7 +4,11 @@
       <h1 class="page-title">Catalog</h1>
       <p class="page-description">Add, edit, and manage the product catalog</p>
     </div>
-    <a routerLink="/admin/catalog/new" class="btn-add" data-testid="admin-catalog-add-product"
+    <a
+      id="admin-catalog-add-product-link"
+      routerLink="/admin/catalog/new"
+      class="btn-add"
+      data-testid="admin-catalog-add-product"
       >+ Add Product</a
     >
   </div>
@@ -26,6 +30,7 @@
       ariaLabel="Search catalog"
     />
     <select
+      id="admin-catalog-category-filter-select"
       class="category-select"
       data-testid="admin-catalog-category-filter"
       [value]="list.categoryFilter()"
@@ -69,7 +74,12 @@
       </ng-template>
 
       <ng-template appTableCell="quantity" let-row>
-        <span class="stock-badge" [ngClass]="list.stockClass(asProduct(row).quantity)">
+        <span
+          class="stock-badge"
+          [class.stock-badge--out]="asProduct(row).quantity === 0"
+          [class.stock-badge--low]="asProduct(row).quantity > 0 && asProduct(row).quantity <= 10"
+          [class.stock-badge--in]="asProduct(row).quantity > 10"
+        >
           {{ list.stockLabel(asProduct(row).quantity) }}
         </span>
       </ng-template>
@@ -83,6 +93,7 @@
       <ng-template appTableCell="actions" let-row>
         <div class="action-cell">
           <a
+            [id]="'admin-catalog-reviews-link-' + asProduct(row).id"
             [routerLink]="['/admin/catalog', asProduct(row).id, 'reviews']"
             class="view-btn"
             data-testid="admin-catalog-reviews-link"
@@ -90,6 +101,7 @@
             Reviews
           </a>
           <a
+            [id]="'admin-catalog-edit-link-' + asProduct(row).id"
             [routerLink]="['/admin/catalog', asProduct(row).id, 'edit']"
             class="edit-btn"
             data-testid="admin-catalog-edit-link"
@@ -97,6 +109,7 @@
             Edit
           </a>
           <button
+            [id]="'admin-catalog-delete-btn-' + asProduct(row).id"
             type="button"
             class="btn-action btn-action--delete"
             data-testid="admin-catalog-delete"
