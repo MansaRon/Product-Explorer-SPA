@@ -21,6 +21,7 @@
       description="Once you place an order it will appear here"
     >
       <a
+        id="orders-browse-catalog-link"
         (click)="backToCatalog()"
         (keydown.enter)="backToCatalog()"
         class="browse-link"
@@ -69,6 +70,7 @@
 
           <div class="order-card__footer">
             <button
+              [id]="'orders-view-details-btn-' + order.id"
               type="button"
               class="view-link"
               data-testid="orders-view-details"

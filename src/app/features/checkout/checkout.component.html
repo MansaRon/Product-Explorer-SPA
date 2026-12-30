@@ -20,6 +20,7 @@
           [class.step-item--completed]="step.isCompleted"
         >
           <button
+            [id]="'checkout-step-btn-' + step.id"
             type="button"
             class="step-button"
             [attr.data-testid]="'checkout-step-' + step.id"
