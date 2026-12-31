@@ -108,14 +108,12 @@
       }
     } @else {
       <div class="results-header">
-        <p class="results-count">
+        <p class="results-count" aria-live="polite" aria-atomic="true">
           @if (totalCount() > 0) {
-            Showing {{ currentPage() * pageSize() + 1 }}–{{
-              currentPage() * pageSize() + products().length
-            }}
-            of {{ totalCount() }} products
+            Showing {{ products().length }} of {{ totalCount() }}
+            {{ totalCount() === 1 ? 'product' : 'products' }}
           } @else {
-            Showing {{ products().length }} {{ products().length === 1 ? 'product' : 'products' }}
+            {{ products().length }} {{ products().length === 1 ? 'product' : 'products' }}
           }
         </p>
       </div>
@@ -131,73 +129,11 @@
         }
       </div>
 
-      @if (totalCount() > pageSize()) {
-        <nav class="catalog-pagination" aria-label="Product pagination">
-          <label class="catalog-pagination__size-label" for="catalog-page-size-select">
-            Per page:
-            <select
-              id="catalog-page-size-select"
-              class="catalog-pagination__size-select"
-              data-testid="catalog-page-size"
-              [value]="pageSize()"
-              (change)="changePageSize(+$any($event.target).value)"
-              aria-label="Products per page"
-            >
-              @for (opt of [10, 20, 40]; track opt) {
-                <option [value]="opt">{{ opt }}</option>
-              }
-            </select>
-          </label>
-
-          <div class="catalog-pagination__pages">
-            <button
-              id="catalog-prev-page-btn"
-              type="button"
-              class="catalog-page-btn catalog-page-btn--nav"
-              data-testid="catalog-prev-page"
-              [disabled]="currentPage() === 0"
-              (click)="goToPage(currentPage() - 1)"
-              aria-label="Previous page"
-            >
-              &#8249;
-            </button>
-
-            @for (page of visiblePages(); track $index) {
-              @if (page === null) {
-                <span class="catalog-page-ellipsis" aria-hidden="true">…</span>
-              } @else {
-                <button
-                  [id]="'catalog-page-btn-' + (page + 1)"
-                  type="button"
-                  class="catalog-page-btn"
-                  [class.catalog-page-btn--active]="page === currentPage()"
-                  (click)="goToPage(page)"
-                  [attr.aria-label]="'Go to page ' + (page + 1)"
-                  [attr.aria-current]="page === currentPage() ? 'page' : null"
-                >
-                  {{ page + 1 }}
-                </button>
-              }
-            }
-
-            <button
-              id="catalog-next-page-btn"
-              type="button"
-              class="catalog-page-btn catalog-page-btn--nav"
-              data-testid="catalog-next-page"
-              [disabled]="currentPage() >= totalPages() - 1"
-              (click)="goToPage(currentPage() + 1)"
-              aria-label="Next page"
-            >
-              &#8250;
-            </button>
-          </div>
-
-          <span class="catalog-pagination__info" aria-live="polite" aria-atomic="true">
-            Page {{ currentPage() + 1 }} of {{ totalPages() }}
-          </span>
-        </nav>
+      @if (hasMore() && !loading()) {
+        <div class="scroll-loading" aria-live="polite">Loading more products…</div>
       }
+
+      <div #scrollSentinel class="scroll-sentinel" aria-hidden="true"></div>
     }
   }
 </div>

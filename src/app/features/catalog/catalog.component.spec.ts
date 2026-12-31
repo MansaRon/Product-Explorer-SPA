@@ -1,8 +1,6 @@
 import { createComponentFactory, Spectator, SpyObject } from '@ngneat/spectator/jest';
 import { mockProvider } from '@ngneat/spectator/jest';
 import { signal } from '@angular/core';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 import { CatalogComponent } from '../catalog/catalog.component';
 import { ProductService } from '../../core/services/product/product.service';
 import { FavouriteService } from '../../core/services/favourite/favourite.service';
@@ -24,11 +22,8 @@ describe(CatalogComponent.name, () => {
   let productService: SpyObject<ProductService>;
   let favouriteService: SpyObject<FavouriteService>;
 
-  // Shared writable signals so mock service methods can drive linked/computed signal updates.
   const filterParamsSignal = signal<FilterParams>({ ...defaultFilterParams });
-  const currentPageSignal = signal(0);
-  const pageSizeSignal = signal(20);
-  const totalPagesSignal = signal(1);
+  const hasMoreSignal = signal(false);
 
   const mockProducts: Product[] = fromPartial([
     { id: '1', title: 'Wireless Headphones' },
@@ -44,10 +39,8 @@ describe(CatalogComponent.name, () => {
         loading: signal(false),
         error: signal(null),
         filterParams: filterParamsSignal,
-        currentPage: currentPageSignal,
-        pageSize: pageSizeSignal,
         totalCount: signal(2),
-        totalPages: totalPagesSignal,
+        hasMore: hasMoreSignal,
         updateSearchTerm: jest.fn((term: string) =>
           filterParamsSignal.update((p) => ({ ...p, searchTerm: term }))
         ),
@@ -58,23 +51,12 @@ describe(CatalogComponent.name, () => {
           filterParamsSignal.update((p) => ({ ...p, sortBy, sortOrder }))
         ),
         resetFilters: jest.fn(() => filterParamsSignal.set({ ...defaultFilterParams })),
-        goToPage: jest.fn((page: number) => currentPageSignal.set(page)),
-        changePageSize: jest.fn((size: number) => pageSizeSignal.set(size)),
+        loadNextPage: jest.fn(),
         retryLoad: jest.fn(),
       }),
       mockProvider(FavouriteService, {
         isFavorite: jest.fn().mockReturnValue(false),
         toggleFavorite: jest.fn(),
-      }),
-      mockProvider(Router, {
-        url: '/catalog',
-        parseUrl: jest.fn().mockReturnValue({
-          queryParams: {},
-          toString: jest.fn().mockReturnValue('/catalog?page=0&size=20'),
-        }),
-      }),
-      mockProvider(Location, {
-        replaceState: jest.fn(),
       }),
     ],
     shallow: true,
@@ -83,9 +65,7 @@ describe(CatalogComponent.name, () => {
 
   beforeEach(() => {
     filterParamsSignal.set({ ...defaultFilterParams });
-    currentPageSignal.set(0);
-    pageSizeSignal.set(20);
-    totalPagesSignal.set(1);
+    hasMoreSignal.set(false);
     spectator = createComponent();
     productService = spectator.inject(ProductService);
     favouriteService = spectator.inject(FavouriteService);
@@ -211,73 +191,19 @@ describe(CatalogComponent.name, () => {
     });
   });
 
-  describe('Pagination', () => {
-    describe('visiblePages', () => {
-      it('should return all pages when total is 7 or fewer', () => {
-        totalPagesSignal.set(5);
-        expect(spectator.component['visiblePages']()).toEqual([0, 1, 2, 3, 4]);
-      });
-
-      it('should return all pages when total equals exactly 7', () => {
-        totalPagesSignal.set(7);
-        expect(spectator.component['visiblePages']()).toEqual([0, 1, 2, 3, 4, 5, 6]);
-      });
-
-      it('should show right ellipsis when on first pages with many total pages', () => {
-        totalPagesSignal.set(10);
-        currentPageSignal.set(0);
-        expect(spectator.component['visiblePages']()).toEqual([0, 1, 2, null, 9]);
-      });
-
-      it('should show ellipsis on both sides when on a middle page', () => {
-        totalPagesSignal.set(10);
-        currentPageSignal.set(5);
-        expect(spectator.component['visiblePages']()).toEqual([0, null, 3, 4, 5, 6, 7, null, 9]);
-      });
-
-      it('should show left ellipsis when on last pages with many total pages', () => {
-        totalPagesSignal.set(10);
-        currentPageSignal.set(9);
-        expect(spectator.component['visiblePages']()).toEqual([0, null, 7, 8, 9]);
-      });
-
-      it('should not add left ellipsis when range starts at page 1', () => {
-        totalPagesSignal.set(10);
-        currentPageSignal.set(1);
-        // rangeStart = max(1, -1) = 1, no left ellipsis
-        expect(spectator.component['visiblePages']()).toEqual([0, 1, 2, 3, null, 9]);
-      });
-
-      it('should not add right ellipsis when range ends at second-to-last page', () => {
-        totalPagesSignal.set(10);
-        currentPageSignal.set(8);
-        // rangeEnd = min(8, 10) = 8, no right ellipsis
-        expect(spectator.component['visiblePages']()).toEqual([0, null, 6, 7, 8, 9]);
-      });
+  describe('Infinite Scroll', () => {
+    it('should expose hasMore from service', () => {
+      hasMoreSignal.set(true);
+      expect(spectator.component['hasMore']()).toBe(true);
     });
 
-    describe('goToPage', () => {
-      it('should call productService.goToPage with the correct page', () => {
-        spectator.component['goToPage'](3);
-        expect(productService.goToPage).toHaveBeenCalledWith(3);
-      });
-
-      it('should update currentPage signal after navigation', () => {
-        spectator.component['goToPage'](2);
-        expect(spectator.component['currentPage']()).toBe(2);
-      });
-    });
-
-    describe('changePageSize', () => {
-      it('should call productService.changePageSize with the correct size', () => {
-        spectator.component['changePageSize'](40);
-        expect(productService.changePageSize).toHaveBeenCalledWith(40);
-      });
-
-      it('should update pageSize signal', () => {
-        spectator.component['changePageSize'](10);
-        expect(spectator.component['pageSize']()).toBe(10);
-      });
+    it('should not expose goToPage or changePageSize (replaced by infinite scroll)', () => {
+      expect(
+        (spectator.component as unknown as Record<string, unknown>)['goToPage']
+      ).toBeUndefined();
+      expect(
+        (spectator.component as unknown as Record<string, unknown>)['changePageSize']
+      ).toBeUndefined();
     });
   });
 

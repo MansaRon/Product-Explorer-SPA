@@ -89,6 +89,18 @@
   margin-bottom: var(--spacing-md);
 }
 
+.scroll-sentinel {
+  height: 1px;
+  visibility: hidden;
+}
+
+.scroll-loading {
+  text-align: center;
+  padding: var(--spacing-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .results-count {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);

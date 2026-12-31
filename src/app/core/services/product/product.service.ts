@@ -32,6 +32,7 @@ export class ProductService {
   readonly totalPages = computed(() =>
     Math.max(1, Math.ceil(this.totalCountSignal() / this.pageSizeSignal()))
   );
+  readonly hasMore = computed(() => this.productsSignal().length < this.totalCountSignal());
 
   readonly products = this.productsSignal.asReadonly();
 
@@ -75,7 +76,11 @@ export class ProductService {
         })
       )
       .subscribe((result) => {
-        this.productsSignal.set(result.products);
+        if (page === 0) {
+          this.productsSignal.set(result.products);
+        } else {
+          this.productsSignal.update((existing) => [...existing, ...result.products]);
+        }
         this.totalCountSignal.set(result.totalCount);
         this.loadingSignal.set(false);
       });
@@ -131,6 +136,11 @@ export class ProductService {
   resetFilters(): void {
     this.currentPageSignal.set(0);
     this.filterParamsSignal.set(initialFilterParams);
+  }
+
+  loadNextPage(): void {
+    if (this.loadingSignal() || !this.hasMore()) return;
+    this.currentPageSignal.update((p) => p + 1);
   }
 
   retryLoad(): void {
