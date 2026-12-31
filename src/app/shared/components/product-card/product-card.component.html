@@ -1,5 +1,6 @@
 <article class="product-card">
   <a
+    [id]="'product-card-link-' + vm().id"
     [routerLink]="routeLink()"
     class="product-link"
     data-testid="product-card-link"
@@ -8,6 +9,7 @@
     <div class="product-image-container">
       <img [src]="vm().imageUrls[0]" [alt]="vm().title" class="product-image" loading="lazy" />
       <button
+        [id]="'product-card-fav-' + vm().id"
         type="button"
         class="favorite-button"
         data-testid="product-card-favorite"

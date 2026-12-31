@@ -4,33 +4,35 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="confirm-modal-title"
+    aria-describedby="confirm-modal-desc"
     (click)="$event.stopPropagation()"
-    (keypress)="$event.stopPropagation()"
   >
     <div class="modal__header">
       <h2 id="confirm-modal-title" class="modal__title">{{ title() }}</h2>
     </div>
 
     <div class="modal__body">
-      <p class="modal__message">{{ message() }}</p>
+      <p id="confirm-modal-desc" class="modal__message">{{ message() }}</p>
     </div>
 
     <div class="modal__footer">
       <button
+        id="confirm-modal-cancel-btn"
         type="button"
         class="modal__btn modal__btn--cancel"
         data-testid="confirm-modal-cancel"
         (click)="onCancel()"
-        (keydown)="onCancel()"
       >
         {{ cancelLabel() }}
       </button>
       <button
+        id="confirm-modal-confirm-btn"
         type="button"
+        class="modal__btn"
+        [class.modal__btn--danger]="dangerous()"
+        [class.modal__btn--confirm]="!dangerous()"
         data-testid="confirm-modal-confirm"
-        [class]="dangerous() ? 'modal__btn modal__btn--danger' : 'modal__btn modal__btn--confirm'"
         (click)="onConfirm()"
-        (keyup)="onConfirm()"
       >
         {{ confirmLabel() }}
       </button>

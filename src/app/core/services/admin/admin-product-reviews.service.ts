@@ -32,6 +32,9 @@ export class AdminProductReviewsService {
 
   loadAll(): void {
     this.adminProductService.loadProduct(this.productId);
+    // Load via admin endpoint to get proper review IDs (the product detail
+    // endpoint embeds reviews without individual IDs, using userId instead).
+    this.adminProductService.loadProductReviews(this.productId);
   }
 
   openRemoveConfirm(reviewId: string): void {
@@ -51,7 +54,7 @@ export class AdminProductReviewsService {
     this.pendingReviewId.set(null);
     this.adminProductService.removeReview(this.productId, id).subscribe({
       next: () => {
-        this.adminProductService.loadProductReviews(this.productId);
+        this.adminProductService.removeReviewFromState(id);
         this.flash(true, 'Review removed.');
       },
       error: () => this.flash(false, 'Failed to remove review.'),
@@ -61,7 +64,7 @@ export class AdminProductReviewsService {
   flagReview(reviewId: string): void {
     this.adminProductService.flagReview(this.productId, reviewId, true).subscribe({
       next: () => {
-        this.adminProductService.loadProductReviews(this.productId);
+        this.adminProductService.updateReviewFlagInState(reviewId, true);
         this.flash(true, 'Review flagged.');
       },
       error: () => this.flash(false, 'Failed to flag review.'),
@@ -71,7 +74,7 @@ export class AdminProductReviewsService {
   approveReview(reviewId: string): void {
     this.adminProductService.flagReview(this.productId, reviewId, false).subscribe({
       next: () => {
-        this.adminProductService.loadProductReviews(this.productId);
+        this.adminProductService.updateReviewFlagInState(reviewId, false);
         this.flash(true, 'Review approved.');
       },
       error: () => this.flash(false, 'Failed to approve review.'),

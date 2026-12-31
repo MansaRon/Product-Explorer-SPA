@@ -23,7 +23,7 @@
 
   &:hover {
     background-color: var(--color-danger);
-    color: white;
+    color: var(--color-bg);
   }
 
   &:focus-visible {
@@ -49,7 +49,7 @@
   display: inline-block;
   padding: var(--spacing-sm) var(--spacing-lg);
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-bg);
   border-radius: var(--radius-md);
   font-weight: 500;
   text-decoration: none;

@@ -75,12 +75,12 @@
 
   .step--completed & {
     background-color: var(--color-success);
-    color: white;
+    color: var(--color-bg);
   }
 
   .step--active & {
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-bg);
     box-shadow: 0 0 0 4px var(--color-primary-tint);
   }
 
@@ -353,7 +353,7 @@
 
   &--danger {
     background-color: var(--color-danger);
-    color: white;
+    color: var(--color-bg);
 
     &:hover:not(:disabled) {
       opacity: 0.9;

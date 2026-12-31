@@ -5,6 +5,7 @@
       <p class="page-description">Create and manage promo codes and discount coupons</p>
     </div>
     <button
+      id="admin-coupons-add-btn"
       type="button"
       class="btn-primary"
       data-testid="admin-coupons-add"
@@ -31,6 +32,7 @@
           {{ list.isEditing() ? 'Edit Coupon' : 'New Coupon' }}
         </h2>
         <button
+          id="admin-coupons-close-form-btn"
           type="button"
           class="form-panel__close"
           data-testid="admin-coupons-close-form"
@@ -147,6 +149,7 @@
 
         <div class="form-actions">
           <button
+            id="admin-coupons-cancel-btn"
             type="button"
             class="btn-secondary"
             data-testid="admin-coupons-form-cancel"
@@ -155,6 +158,7 @@
             Cancel
           </button>
           <button
+            id="admin-coupons-submit-btn"
             type="submit"
             class="btn-primary"
             data-testid="admin-coupons-form-submit"
@@ -212,6 +216,7 @@
       <ng-template appTableCell="actions" let-row>
         <div class="action-cell">
           <button
+            [id]="'admin-coupons-edit-btn-' + list.asCoupon(row).id"
             type="button"
             class="btn-action btn-action--edit"
             data-testid="admin-coupons-edit"
@@ -220,6 +225,7 @@
             Edit
           </button>
           <button
+            [id]="'admin-coupons-delete-btn-' + list.asCoupon(row).id"
             type="button"
             class="btn-action btn-action--delete"
             data-testid="admin-coupons-delete"

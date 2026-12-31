@@ -83,4 +83,8 @@ export class HeaderComponent {
   protected toggleTheme(): void {
     this.themeService.toggleTheme();
   }
+
+  protected navLinkId(label: string): string {
+    return 'nav-link-' + label.toLowerCase().replace(/\s+/g, '-');
+  }
 }

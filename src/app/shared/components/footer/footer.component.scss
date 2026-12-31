@@ -5,7 +5,7 @@
   right: 0;
   z-index: 10;
   width: 100vw;
-  // 50vw moves the element to the left edge of the viewport, 
+  // 50vw moves the element to the left edge of the viewport,
   // then 50% centers it within the container resulting in a full-width footer thats centered.
   // One way of overriding the default container width from the parent.
   margin-left: calc(-50vw + 50%);
@@ -13,7 +13,7 @@
   border-top: 1px solid var(--color-border);
   box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
 
-  [data-theme="dark"] & {
+  [data-theme='dark'] & {
     box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.3);
   }
 }
@@ -23,7 +23,7 @@
   padding: var(--spacing-md);
 
   @media (min-width: 768px) {
-    padding: var(--spacing-lg) var(--spacing-2xl)
+    padding: var(--spacing-lg) var(--spacing-2xl);
   }
 }
 
@@ -71,7 +71,7 @@
 
 .footer-button--primary {
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-bg);
 
   &:hover:not(:disabled) {
     background-color: var(--color-primary-dark);

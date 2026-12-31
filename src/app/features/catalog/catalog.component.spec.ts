@@ -22,8 +22,8 @@ describe(CatalogComponent.name, () => {
   let productService: SpyObject<ProductService>;
   let favouriteService: SpyObject<FavouriteService>;
 
-  // Shared writable signal so mock service methods can drive linkedSignal updates.
   const filterParamsSignal = signal<FilterParams>({ ...defaultFilterParams });
+  const hasMoreSignal = signal(false);
 
   const mockProducts: Product[] = fromPartial([
     { id: '1', title: 'Wireless Headphones' },
@@ -39,10 +39,8 @@ describe(CatalogComponent.name, () => {
         loading: signal(false),
         error: signal(null),
         filterParams: filterParamsSignal,
-        currentPage: signal(0),
-        pageSize: signal(20),
         totalCount: signal(2),
-        totalPages: signal(1),
+        hasMore: hasMoreSignal,
         updateSearchTerm: jest.fn((term: string) =>
           filterParamsSignal.update((p) => ({ ...p, searchTerm: term }))
         ),
@@ -53,6 +51,7 @@ describe(CatalogComponent.name, () => {
           filterParamsSignal.update((p) => ({ ...p, sortBy, sortOrder }))
         ),
         resetFilters: jest.fn(() => filterParamsSignal.set({ ...defaultFilterParams })),
+        loadNextPage: jest.fn(),
         retryLoad: jest.fn(),
       }),
       mockProvider(FavouriteService, {
@@ -66,6 +65,7 @@ describe(CatalogComponent.name, () => {
 
   beforeEach(() => {
     filterParamsSignal.set({ ...defaultFilterParams });
+    hasMoreSignal.set(false);
     spectator = createComponent();
     productService = spectator.inject(ProductService);
     favouriteService = spectator.inject(FavouriteService);
@@ -188,6 +188,22 @@ describe(CatalogComponent.name, () => {
       spectator.component['handleRetry']();
 
       expect(productService.retryLoad).toHaveBeenCalled();
+    });
+  });
+
+  describe('Infinite Scroll', () => {
+    it('should expose hasMore from service', () => {
+      hasMoreSignal.set(true);
+      expect(spectator.component['hasMore']()).toBe(true);
+    });
+
+    it('should not expose goToPage or changePageSize (replaced by infinite scroll)', () => {
+      expect(
+        (spectator.component as unknown as Record<string, unknown>)['goToPage']
+      ).toBeUndefined();
+      expect(
+        (spectator.component as unknown as Record<string, unknown>)['changePageSize']
+      ).toBeUndefined();
     });
   });
 

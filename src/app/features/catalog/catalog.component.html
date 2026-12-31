@@ -72,6 +72,7 @@
     </div>
 
     <button
+      id="catalog-reset-filters-btn"
       type="button"
       class="reset-button"
       data-testid="catalog-reset-filters"
@@ -92,21 +93,27 @@
 
   @if (!loading() && !error()) {
     @if (products().length === 0) {
-      <app-empty-state
-        icon="search"
-        title="No products found"
-        description="Try adjusting your filters or search terms"
-      />
+      @if (searchTerm() || selectedCategory()) {
+        <app-empty-state
+          icon="search"
+          title="No products found"
+          description="Try adjusting your filters or search terms"
+        />
+      } @else {
+        <app-empty-state
+          icon="box"
+          title="No products available"
+          description="Check back soon — products will appear here once added."
+        />
+      }
     } @else {
       <div class="results-header">
-        <p class="results-count">
+        <p class="results-count" aria-live="polite" aria-atomic="true">
           @if (totalCount() > 0) {
-            Showing {{ currentPage() * pageSize() + 1 }}–{{
-              currentPage() * pageSize() + products().length
-            }}
-            of {{ totalCount() }} products
+            Showing {{ products().length }} of {{ totalCount() }}
+            {{ totalCount() === 1 ? 'product' : 'products' }}
           } @else {
-            Showing {{ products().length }} {{ products().length === 1 ? 'product' : 'products' }}
+            {{ products().length }} {{ products().length === 1 ? 'product' : 'products' }}
           }
         </p>
       </div>
@@ -122,49 +129,11 @@
         }
       </div>
 
-      @if (totalCount() > pageSize()) {
-        <div class="catalog-pagination">
-          <label class="catalog-pagination__size-label">
-            Per page:
-            <select
-              class="catalog-pagination__size-select"
-              data-testid="catalog-page-size"
-              [value]="pageSize()"
-              (change)="changePageSize(+$any($event.target).value)"
-              aria-label="Products per page"
-            >
-              @for (opt of [10, 20, 40]; track opt) {
-                <option [value]="opt">{{ opt }}</option>
-              }
-            </select>
-          </label>
-          <span class="catalog-pagination__info">
-            Page {{ currentPage() + 1 }} of {{ totalPages() }}
-          </span>
-          <div class="catalog-pagination__controls">
-            <button
-              type="button"
-              class="catalog-page-btn"
-              data-testid="catalog-prev-page"
-              [disabled]="currentPage() === 0"
-              (click)="goToPage(currentPage() - 1)"
-              aria-label="Previous page"
-            >
-              &#8249;
-            </button>
-            <button
-              type="button"
-              class="catalog-page-btn"
-              data-testid="catalog-next-page"
-              [disabled]="currentPage() >= totalPages() - 1"
-              (click)="goToPage(currentPage() + 1)"
-              aria-label="Next page"
-            >
-              &#8250;
-            </button>
-          </div>
-        </div>
+      @if (hasMore() && !loading()) {
+        <div class="scroll-loading" aria-live="polite">Loading more products…</div>
       }
+
+      <div #scrollSentinel class="scroll-sentinel" aria-hidden="true"></div>
     }
   }
 </div>

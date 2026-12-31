@@ -34,6 +34,7 @@
                 </span>
                 <div class="quantity-controls">
                   <button
+                    [id]="'cart-decrease-qty-btn-' + item.productId"
                     type="button"
                     class="quantity-btn"
                     data-testid="cart-decrease-qty"
@@ -43,8 +44,11 @@
                   >
                     −
                   </button>
-                  <span class="quantity-value">{{ item.quantity }}</span>
+                  <span class="quantity-value" aria-live="polite" aria-atomic="true">{{
+                    item.quantity
+                  }}</span>
                   <button
+                    [id]="'cart-increase-qty-btn-' + item.productId"
                     type="button"
                     class="quantity-btn"
                     data-testid="cart-increase-qty"
@@ -58,10 +62,12 @@
               </div>
 
               @if (item.product!.quantity < 10 && item.product!.quantity > 0) {
-                <p class="item-stock-warning">⚠️ Only {{ item.product!.quantity }} left in stock</p>
+                <p class="item-stock-warning">
+                  <span aria-hidden="true">⚠️</span> Only {{ item.product!.quantity }} left in stock
+                </p>
               }
               @if (item.product!.quantity === 0) {
-                <p class="item-out-of-stock">❌ Out of stock</p>
+                <p class="item-out-of-stock"><span aria-hidden="true">❌</span> Out of stock</p>
               }
             </div>
 
@@ -70,10 +76,12 @@
                 {{ item.productPrice | currency: 'R' }}
               </div>
               <button
+                [id]="'cart-remove-item-btn-' + item.productId"
                 type="button"
                 class="remove-button"
                 data-testid="cart-remove-item"
                 (click)="removeFromCart(item.productId)"
+                [attr.aria-label]="'Remove ' + item.product!.title + ' from cart'"
               >
                 <app-trash-icon [width]="20" [height]="20" color="currentColor" />
                 Remove
@@ -105,6 +113,7 @@
 
         <div class="summary-actions">
           <button
+            id="cart-checkout-btn"
             type="button"
             class="checkout-button"
             data-testid="cart-checkout"
@@ -114,6 +123,7 @@
           </button>
 
           <button
+            id="cart-continue-shopping-btn"
             type="button"
             class="continue-button"
             data-testid="cart-continue-shopping"
@@ -123,6 +133,7 @@
           </button>
 
           <button
+            id="cart-clear-btn"
             type="button"
             class="clear-cart-button"
             data-testid="cart-clear"
@@ -132,7 +143,9 @@
           </button>
         </div>
 
-        <p class="summary-note">💳 Secure checkout powered by our payment gateway</p>
+        <p class="summary-note">
+          <span aria-hidden="true">💳</span> Secure checkout powered by our payment gateway
+        </p>
       </div>
     </div>
   }

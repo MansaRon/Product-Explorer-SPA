@@ -3,6 +3,7 @@
     <div class="not-found">
       <app-error-message message="Product not found" [showRetry]="false" />
       <button
+        id="product-detail-back-404-btn"
         type="button"
         class="back-button"
         data-testid="product-detail-back-404"
@@ -14,6 +15,7 @@
   } @else {
     <div class="product-detail">
       <button
+        id="product-detail-back-btn"
         type="button"
         class="back-link"
         data-testid="product-detail-back"
@@ -30,6 +32,7 @@
             <img [src]="currentImage()" [alt]="product()!.title" class="product-image" />
             @if (hasMultipleImages()) {
               <button
+                id="product-detail-prev-image-btn"
                 type="button"
                 class="image-nav image-nav--prev"
                 data-testid="product-detail-prev-image"
@@ -39,6 +42,7 @@
                 <app-chevron-left-icon [width]="20" [height]="20" color="currentColor" />
               </button>
               <button
+                id="product-detail-next-image-btn"
                 type="button"
                 class="image-nav image-nav--next"
                 data-testid="product-detail-next-image"
@@ -50,6 +54,7 @@
               <div class="image-dots">
                 @for (url of product()!.imageUrls; track $index) {
                   <button
+                    [id]="'product-detail-image-dot-' + $index"
                     type="button"
                     class="image-dot"
                     [attr.data-testid]="'product-detail-image-dot-' + $index"
@@ -65,6 +70,7 @@
             <div class="image-thumbnails">
               @for (url of product()!.imageUrls; track $index) {
                 <button
+                  [id]="'product-detail-thumbnail-' + $index"
                   type="button"
                   class="thumbnail"
                   [attr.data-testid]="'product-detail-thumbnail-' + $index"
@@ -93,6 +99,7 @@
 
             <div class="product-actions-header">
               <button
+                id="product-detail-fav-btn"
                 type="button"
                 class="favorite-button"
                 data-testid="product-detail-favorite"
@@ -111,6 +118,7 @@
               </button>
 
               <button
+                id="product-detail-cart-btn"
                 type="button"
                 class="cart-button"
                 data-testid="product-detail-add-to-cart"
@@ -231,7 +239,14 @@
         <div class="review-form-section">
           @if (!isLoggedIn()) {
             <p class="review-login-prompt">
-              <button type="button" class="review-login-link" (click)="goToLogin()">Sign in</button>
+              <button
+                id="review-login-btn"
+                type="button"
+                class="review-login-link"
+                (click)="goToLogin()"
+              >
+                Sign in
+              </button>
               to leave a review.
             </p>
           } @else if (hasAlreadyReviewed()) {
@@ -242,6 +257,7 @@
               <div class="star-picker" role="group" aria-label="Rating">
                 @for (star of starRange; track star) {
                   <button
+                    [id]="'review-star-' + star"
                     type="button"
                     class="star-btn"
                     [class.star-btn--active]="star <= (hoverRating() || selectedRating())"
@@ -259,6 +275,7 @@
                 }
               </div>
               <textarea
+                id="review-comment"
                 class="review-textarea"
                 placeholder="Share your experience with this product... (optional)"
                 [value]="reviewComment()"
@@ -270,6 +287,7 @@
               <div class="review-form-footer">
                 <span class="review-char-count">{{ reviewComment().length }}/500</span>
                 <button
+                  id="review-submit-btn"
                   type="button"
                   class="review-submit-btn"
                   [disabled]="selectedRating() === 0 || isSubmittingReview()"

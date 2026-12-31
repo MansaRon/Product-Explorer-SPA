@@ -39,6 +39,7 @@
       </div>
 
       <button
+        id="otp-submit-btn"
         type="submit"
         class="submit-button"
         data-testid="otp-submit"
@@ -55,11 +56,21 @@
     <div class="auth-footer">
       <p class="auth-redirect">
         Didn't receive a code?
-        <a routerLink="/register" class="auth-link auth-link--bold" data-testid="otp-register-again"
+        <a
+          id="otp-register-again-link"
+          routerLink="/register"
+          class="auth-link auth-link--bold"
+          data-testid="otp-register-again"
           >Register again</a
         >
       </p>
-      <a routerLink="/login" class="auth-link" data-testid="otp-back-to-login">Back to Sign In</a>
+      <a
+        id="otp-back-to-login-link"
+        routerLink="/login"
+        class="auth-link"
+        data-testid="otp-back-to-login"
+        >Back to Sign In</a
+      >
     </div>
   </div>
 </div>

@@ -26,6 +26,7 @@ import { StarIconComponent } from '../../shared/components/icons/star-icon/star-
 import { ChevronLeftIconComponent } from '../../shared/components/icons/chevron-left-icon/chevron-left-icon.component';
 import { ChevronRightIconComponent } from '../../shared/components/icons/chevron-right-icon/chevron-right-icon.component';
 import { MessageIconComponent } from '../../shared/components/icons/message-icon/message-icon.component';
+import { AppRoutes } from '../../shared/enums/app-routes-enum';
 
 @Component({
   selector: 'app-product-details',
@@ -196,7 +197,7 @@ export class ProductDetailsComponent {
   }
 
   protected goToLogin(): void {
-    this.router.navigate(['/login']);
+    this.router.navigate([`/${AppRoutes.LOGIN}`]);
   }
 
   protected toggleFavorite(): void {

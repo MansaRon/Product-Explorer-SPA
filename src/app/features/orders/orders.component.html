@@ -20,14 +20,14 @@
       title="No orders yet"
       description="Once you place an order it will appear here"
     >
-      <a
-        (click)="backToCatalog()"
-        (keydown.enter)="backToCatalog()"
+      <button
+        id="orders-browse-catalog-btn"
+        type="button"
         class="browse-link"
-        tabindex="0"
+        (click)="backToCatalog()"
       >
         Browse Catalog
-      </a>
+      </button>
     </app-empty-state>
   } @else {
     <div class="orders-list">
@@ -37,6 +37,7 @@
           [attr.data-testid]="'orders-card-' + order.id"
           (click)="viewOrder(order)"
           (keydown.enter)="viewOrder(order)"
+          (keydown.space)="$event.preventDefault(); viewOrder(order)"
           tabindex="0"
           role="button"
           [attr.aria-label]="'View order ' + order.orderNumber"
@@ -69,6 +70,7 @@
 
           <div class="order-card__footer">
             <button
+              [id]="'orders-view-details-btn-' + order.id"
               type="button"
               class="view-link"
               data-testid="orders-view-details"

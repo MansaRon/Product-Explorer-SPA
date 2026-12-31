@@ -35,6 +35,7 @@
     <!-- Action Buttons -->
     <div class="action-buttons">
       <button
+        id="not-found-go-home-btn"
         type="button"
         class="button button--primary"
         (click)="goHome()"
@@ -45,6 +46,7 @@
       </button>
 
       <button
+        id="not-found-go-back-btn"
         type="button"
         class="button button--secondary"
         (click)="goBack()"
@@ -61,13 +63,13 @@
       <nav aria-label="Quick navigation links">
         <ul class="links-list">
           <li>
-            <a href="/catalog" class="link">Browse Catalog</a>
+            <a id="not-found-browse-catalog-link" href="/catalog" class="link">Browse Catalog</a>
           </li>
           <li>
-            <a href="/cart" class="link">View Cart</a>
+            <a id="not-found-view-cart-link" href="/cart" class="link">View Cart</a>
           </li>
           <li>
-            <a href="/favorites" class="link">My Favorites</a>
+            <a id="not-found-my-favorites-link" href="/favorites" class="link">My Favorites</a>
           </li>
         </ul>
       </nav>

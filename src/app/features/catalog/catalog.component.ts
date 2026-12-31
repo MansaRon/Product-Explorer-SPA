@@ -1,13 +1,15 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
   inject,
   linkedSignal,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { Location } from '@angular/common';
-import { Router } from '@angular/router';
 import { LoaderComponent } from '../../shared/components/loader/loader.component';
 import { ErrorMessageComponent } from '../../shared/components/error-message/error-message.component';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
@@ -30,26 +32,40 @@ import { SortField, SortOrder } from '../../core/models/filter-params';
   ],
   encapsulation: ViewEncapsulation.Emulated,
 })
-export class CatalogComponent {
+export class CatalogComponent implements AfterViewInit {
+  private readonly sentinelRef = viewChild<ElementRef<HTMLElement>>('scrollSentinel');
+
   private readonly productService = inject(ProductService);
   private readonly favouriteService = inject(FavouriteService);
-  private readonly router = inject(Router);
-  private readonly location = inject(Location);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly products = this.productService.products;
   protected readonly categories = this.productService.categories;
   protected readonly loading = this.productService.loading;
   protected readonly error = this.productService.error;
   protected readonly filterParams = this.productService.filterParams;
-  protected readonly currentPage = this.productService.currentPage;
-  protected readonly pageSize = this.productService.pageSize;
   protected readonly totalCount = this.productService.totalCount;
-  protected readonly totalPages = this.productService.totalPages;
+  protected readonly hasMore = this.productService.hasMore;
 
   protected readonly searchTerm = linkedSignal(() => this.filterParams().searchTerm);
   protected readonly selectedCategory = linkedSignal(() => this.filterParams().category);
   protected readonly selectedSort = linkedSignal<SortField>(() => this.filterParams().sortBy);
   protected readonly selectedOrder = linkedSignal<SortOrder>(() => this.filterParams().sortOrder);
+
+  ngAfterViewInit(): void {
+    const el = this.sentinelRef()?.nativeElement;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && this.hasMore() && !this.loading()) {
+          this.productService.loadNextPage();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    observer.observe(el);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
 
   protected onSearchChange(value: string): void {
     this.productService.updateSearchTerm(value);
@@ -77,26 +93,6 @@ export class CatalogComponent {
 
   protected toggleFavorite(productId: string): void {
     this.favouriteService.toggleFavorite(productId);
-  }
-
-  protected goToPage(page: number): void {
-    this.productService.goToPage(page);
-    this.syncUrl({ page, size: this.pageSize() });
-  }
-
-  protected changePageSize(size: number): void {
-    this.productService.changePageSize(size);
-    this.syncUrl({ page: 0, size });
-  }
-
-  private syncUrl(params: { page: number; size: number }): void {
-    const tree = this.router.parseUrl(this.router.url);
-    tree.queryParams = {
-      ...tree.queryParams,
-      page: String(params.page),
-      size: String(params.size),
-    };
-    this.location.replaceState(tree.toString());
   }
 
   protected handleRetry(): void {

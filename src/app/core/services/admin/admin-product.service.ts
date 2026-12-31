@@ -170,14 +170,15 @@ export class AdminProductService {
 
   loadProductReviews(productId: string): void {
     this.isLoadingReviewsSignal.set(true);
-    this.reviewsSignal.set([]);
     this.http
       .get<AdminReviewListApiResponse>(`/admin/products/${productId}/reviews`, {
         context: skipNotFoundRedirect(),
       })
       .pipe(
         tap((r) => {
-          this.reviewsSignal.set(r.data ?? []);
+          if (r.data?.length) {
+            this.reviewsSignal.set(r.data);
+          }
           this.isLoadingReviewsSignal.set(false);
         }),
         takeUntilDestroyed(this.destroyRef),
@@ -202,11 +203,21 @@ export class AdminProductService {
       );
   }
 
+  removeReviewFromState(reviewId: string): void {
+    this.reviewsSignal.update((reviews) => reviews.filter((r) => r.id !== reviewId));
+  }
+
+  updateReviewFlagInState(reviewId: string, flagged: boolean): void {
+    this.reviewsSignal.update((reviews) =>
+      reviews.map((r) => (r.id === reviewId ? { ...r, flagged } : r))
+    );
+  }
+
   flagReview(productId: string, reviewId: string, flagged: boolean): Observable<AdminReview> {
     return this.http
       .patch<{ data: AdminReview }>(
-        `/admin/products/${productId}/reviews/${reviewId}/flag`,
-        { flagged },
+        `/admin/products/${productId}/reviews/${reviewId}/hide`,
+        { hidden: flagged },
         { context: skipNotFoundRedirect() }
       )
       .pipe(

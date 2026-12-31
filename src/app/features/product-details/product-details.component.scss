@@ -9,7 +9,7 @@
 .back-button {
   padding: var(--spacing-sm) var(--spacing-lg);
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-bg);
   border-radius: var(--radius-md);
   font-weight: 500;
   transition: background-color var(--transition-fast);
@@ -355,7 +355,7 @@
   width: 100%;
   padding: var(--spacing-md) var(--spacing-lg);
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-bg);
   border-radius: var(--radius-md);
   font-size: var(--font-size-lg);
   font-weight: 600;
@@ -733,7 +733,7 @@
 .review-submit-btn {
   padding: var(--spacing-sm) var(--spacing-xl);
   background-color: var(--color-primary);
-  color: white;
+  color: var(--color-bg);
   border-radius: var(--radius-md);
   font-weight: 600;
   font-size: var(--font-size-base);

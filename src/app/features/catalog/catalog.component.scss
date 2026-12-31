@@ -89,6 +89,18 @@
   margin-bottom: var(--spacing-md);
 }
 
+.scroll-sentinel {
+  height: 1px;
+  visibility: hidden;
+}
+
+.scroll-loading {
+  text-align: center;
+  padding: var(--spacing-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .results-count {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
@@ -136,6 +148,11 @@
   margin-top: var(--spacing-xl);
   padding-top: var(--spacing-lg);
   border-top: 1px solid var(--color-border);
+
+  @media (max-width: 639px) {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .catalog-pagination__size-label {
@@ -161,36 +178,85 @@
   }
 }
 
+.catalog-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
 .catalog-pagination__info {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
-}
+  min-width: 7ch;
+  text-align: right;
 
-.catalog-pagination__controls {
-  display: flex;
-  gap: var(--spacing-sm);
+  @media (max-width: 639px) {
+    text-align: center;
+  }
 }
 
 .catalog-page-btn {
-  width: 2rem;
-  height: 2rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 var(--spacing-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-bg);
   color: var(--color-text);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.1s;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 
   &:hover:not(:disabled) {
     background-color: var(--color-bg-secondary);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
   }
 
   &:disabled {
-    opacity: 0.4;
+    opacity: 0.35;
     cursor: default;
   }
+
+  &--active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: 600;
+
+    &:hover {
+      background-color: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+      color: var(--color-bg);
+    }
+  }
+
+  &--nav {
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+    line-height: 1;
+  }
+}
+
+.catalog-page-ellipsis {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  user-select: none;
 }
